@@ -28,9 +28,9 @@ function render(){
  document.getElementById('grid').innerHTML=list.map(g=>`<div class="card">
   <div class="cover" onclick="openM('${g.id}')"><img loading="lazy" src="${esc(g.cover)}" alt="${esc(g.title)}">
   <span class="badge">${g.platform}</span>${g.trailer?'<div class="play">▶</div>':''}</div>
-  <div class="body"><div class="name">${esc(g.title)}</div>
+  <div class="body"><div class="name">${esc(g.title)}</div>${g.hdd?`<div style="color:var(--gold);font-weight:700;font-size:13px">هارد رقم ${esc(g.hdd)}</div>`:''}
   <a class="btn" style="text-align:center;padding:8px" target="_blank"
-   href="https://wa.me/${WA}?text=${encodeURIComponent('أريد لعبة: '+g.title+' ('+g.platform+')')}">اختيار</a></div></div>`).join("");
+   href="https://wa.me/${WA}?text=${encodeURIComponent('أريد لعبة: '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:''))}">اختيار</a></div></div>`).join("");
 }
 function openM(id){const g=games.find(x=>x.id==id);if(!g)return;
  document.getElementById('mt').textContent=g.title;
