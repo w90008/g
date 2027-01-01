@@ -159,7 +159,8 @@
     "platform": "PS5",
     "hdd": 8,
     "cover": "covers/myde29sc2.jpg",
-    "trailer": ""
+    "trailer": "",
+    "featured": true
   },
   {
     "id": "myde2b1i3",
