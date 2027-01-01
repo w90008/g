@@ -1,5 +1,213 @@
 [
   {
+    "id": "mydca7200",
+    "title": "A Plague Tale Innocence",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydca7200.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydca8as1",
+    "title": "AEW Fight Forever [PPSA09351] v01.010.000 (FW 8.60)",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydca8as1.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydca9sl2",
+    "title": "Alone in the Dark",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydca9sl2.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcab213",
+    "title": "Assetto Corsa Competizione",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcab213.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcachb4",
+    "title": "Asterix & Obelix XXXL The Ram From Hibernia",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcachb4.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcadzb5",
+    "title": "Asterix & Obelix Heroes",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcadzb5.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcaf8t6",
+    "title": "Avatar The Last Airbender - Quest for Balance",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcaf8t6.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcagf07",
+    "title": "Beyond a Steel Sky",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcagf07.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcahup8",
+    "title": "Beyond Good & Evil - 20th Anniversary Edition",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcahup8.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcaj489",
+    "title": "Biomutant",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcaj489.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcakgm10",
+    "title": "Call of the Sea",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcakgm10.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcalvs11",
+    "title": "Chernobylite",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcalvs11.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcandt12",
+    "title": "Chernobylite",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcandt12.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcaoq713",
+    "title": "Cult Of The Lamb",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcaoq713.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcaqb214",
+    "title": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcaqb214.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcart415",
+    "title": "Disney Epic Mickey Rebrushed",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcart415.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcat8c16",
+    "title": "DRAGON QUEST VII Reimagined",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcat8c16.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcaut717",
+    "title": "Elex II",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcaut717.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcavx118",
+    "title": "Enotria",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcavx118.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcax6k19",
+    "title": "F.I.S.T",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcax6k19.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcaylr20",
+    "title": "FATAL FRAME Maiden of Black Water",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcaylr20.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcazwh21",
+    "title": "Gears of War Reloaded [PPSA17525] v01.008.001 (FW 11.60)",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcazwh21.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcb1aa22",
+    "title": "Goat Simulator 3",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcb1aa22.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcb2kj23",
+    "title": "GreedFall The Dying World",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcb2kj23.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcb3w724",
+    "title": "Hogwarts Legacy",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcb3w724.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcb57725",
+    "title": "Layers of Fear",
+    "platform": "PS5",
+    "hdd": 4,
+    "cover": "covers/mydcb57725.jpg",
+    "trailer": ""
+  },
+  {
     "id": "mydbpz120",
     "title": "Assassin's Creed® Valhalla",
     "platform": "PS5",
