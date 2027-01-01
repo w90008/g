@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>محمد خالد للشروحات — معرض ألعاب PS4 و PS5</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<header><div class="brand">محمد خالد للشروحات</div><a class="btn ghost" href="admin.html">لوحة التحكم</a></header>
+<header><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div></header>
 <h1>معرض ألعاب PS4 و PS5</h1>
 <input id="q" placeholder="ابحث عن لعبة...">
 <div class="tabs" id="tabs"></div>
@@ -11,10 +11,18 @@
 </div>
 <div class="modal" id="m"><div class="box"><div class="head"><b id="mt"></b><button class="x" onclick="closeM()">×</button></div>
 <div class="video" id="mv"></div></div></div>
-<a class="wa" id="wa" target="_blank">واتساب</a>
+<div style="height:80px"></div>
+<div style="position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;gap:8px;padding:12px;background:var(--card);border-top:1px solid var(--line)">
+<input id="cn" placeholder="اسمك"><a class="btn" id="wa" target="_blank" style="white-space:nowrap;background:#25d366">واتساب</a></div>
 <script>
 const WA="9647714434273";let games=[],tab="all";
-document.getElementById('wa').href="https://wa.me/"+WA;
+const sel=new Set();
+function bar(){const n=document.getElementById('cn').value.trim(),list=games.filter(g=>sel.has(g.id));
+ const text=list.length?(n?'الاسم: '+n+'\n':'')+'أريد هذه الألعاب:\n'+list.map((g,i)=>(i+1)+'- '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:'')).join('\n'):'';
+ const a=document.getElementById('wa');a.href="https://wa.me/"+WA+(text?'?text='+encodeURIComponent(text):'');
+ a.textContent=list.length?'إرسال ('+list.length+') واتساب':'واتساب'}
+function pick(id){sel.has(id)?sel.delete(id):sel.add(id);render()}
+document.getElementById('cn').oninput=bar;
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){games=await (await fetch('games.json?t='+Date.now())).json();games.forEach(x=>x.cover=x.cover.replace(/^\//,''));render()}
 function render(){
@@ -29,8 +37,7 @@ function render(){
   <div class="cover" onclick="openM('${g.id}')"><img loading="lazy" src="${esc(g.cover)}" alt="${esc(g.title)}">
   <span class="badge">${g.platform}</span>${g.trailer?'<div class="play">▶</div>':''}</div>
   <div class="body"><div class="name">${esc(g.title)}</div>${g.hdd?`<div style="color:var(--gold);font-weight:700;font-size:13px">هارد رقم ${esc(g.hdd)}</div>`:''}
-  <a class="btn" style="text-align:center;padding:8px" target="_blank"
-   href="https://wa.me/${WA}?text=${encodeURIComponent('أريد لعبة: '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:''))}">اختيار</a></div></div>`).join("");
+  <button class="btn" style="padding:8px${sel.has(g.id)?';background:#16a34a':''}" onclick="pick('${g.id}')">${sel.has(g.id)?'✓ تم الاختيار':'اختيار'}</button></div></div>`).join("");bar();
 }
 function openM(id){const g=games.find(x=>x.id==id);if(!g)return;
  document.getElementById('mt').textContent=g.title;
