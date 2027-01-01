@@ -35,8 +35,8 @@ async function change(fn){const {list,sha}=await read();const next=fn(list);
 async function run(fn){if(busy)return;busy=true;msg("جارٍ التنفيذ...");
  try{await fn();msg("تم ✓ يظهر للزبائن خلال دقيقة أو أكثر")}catch(e){msg("تعذّر: "+e.message)}busy=false}
 function shrink(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{
- const k=Math.min(1,600/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;
- c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1]);URL.revokeObjectURL(i.src)};
+ const k=Math.min(1,1000/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;
+ const x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#0b1024';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.92).split(',')[1]);URL.revokeObjectURL(i.src)};
  i.onerror=()=>no(new Error("الصورة غير مدعومة"));i.src=URL.createObjectURL(file)})}
 function draw(){$('hdd').value=Math.max(0,...games.map(g=>g.hdd||0))+1;$('tb').replaceChildren(...games.map(g=>{const tr=document.createElement('tr');
  const img=new Image();img.src=`https://raw.githubusercontent.com/${repo}/HEAD/${g.cover.replace(/^\//,'')}`;
