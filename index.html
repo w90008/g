@@ -1,54 +1,124 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>محمد خالد للشروحات — معرض ألعاب PS4 و PS5</title>
+<meta name="description" content="معرض ألعاب PS4 و PS5 — اختر ألعابك واطلبها عبر واتساب">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محمد خالد للشروحات — معرض ألعاب PS4 و PS5">
+<meta property="og:description" content="اختر ألعابك واطلبها عبر واتساب">
+<!-- غيّر الرابط التالي لرابط موقعك الكامل حتى تظهر الصورة بواتساب، مثل: https://اسمك.github.io/اسم-المستودع/og.jpg -->
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b1a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<header style="flex-wrap:wrap"><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div><div id="show"></div></header>
+<header style="flex-wrap:wrap"><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div>
+<button class="btn ghost" id="inst" hidden>📲 ثبّت التطبيق</button><div id="show"></div></header>
 <h1>معرض ألعاب PS4 و PS5</h1>
 <input id="q" placeholder="ابحث عن لعبة...">
 <div class="tabs" id="tabs"></div>
+<div class="tools"><select id="sort"><option value="new">الأحدث</option><option value="az">حسب الاسم</option><option value="hdd">حسب الهارد</option></select>
+<select id="hf"></select><button class="btn ghost" id="allh" hidden></button></div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>لا توجد ألعاب بعد</div>
 </div>
-<div class="modal" id="m"><div class="box"><div class="head"><b id="mt"></b><button class="x" onclick="closeM()">×</button></div>
+<div class="modal" id="m"><div class="box"><div class="head"><b id="mt"></b><div><button class="btn ghost" id="mshare" style="padding:6px 12px">🔗 مشاركة</button> <button class="x" onclick="closeM()">×</button></div></div>
 <div class="video" id="mv"></div></div></div>
-<div style="height:80px"></div>
-<div style="position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;gap:8px;padding:12px;background:var(--card);border-top:1px solid var(--line)">
-<input id="cn" placeholder="اسمك"><a class="btn" id="wa" target="_blank" style="white-space:nowrap;background:#25d366">واتساب</a></div>
+<div style="height:130px"></div>
+<div class="bar"><div class="sum" id="sum" hidden><span id="sumt"></span>
+<select id="cap"><option value="500">500GB</option><option value="1000">1TB</option><option value="2000">2TB</option><option value="4000">4TB</option><option value="5000">5TB</option></select>
+<button class="btn ghost" id="share" style="padding:6px 12px">🔗 مشاركة القائمة</button><button class="btn ghost" id="clr" style="padding:6px 12px">مسح</button>
+<div class="meter"><i id="mtr"></i></div></div>
+<div style="display:flex;gap:8px"><input id="cn" placeholder="اسمك"><a class="btn" id="wa" target="_blank" style="white-space:nowrap;background:#25d366">واتساب</a></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const WA="9647714434273";let games=[],tab="all";
-const sel=new Set();
-function showcase(){document.getElementById('show').replaceChildren(...games.filter(g=>g.featured).map((g,i)=>{
+const WA="9647714434273",CUR="د.ع",NEW_DAYS=7;
+// لعدّاد الزوار: سجّل بـ goatcounter.com واكتب اسم حسابك هنا، مثل "mkgames"
+const GC="";
+let games=[],tab="all",hf="",sort="new";
+const store={get(k){try{return localStorage.getItem(k)||""}catch{return ""}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const sel=new Set(store.get('sel')?store.get('sel').split(','):[]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>Number(v)||0,iso=t=>'\u2066'+t+'\u2069',money=n=>n.toLocaleString('en-US')+' '+CUR,gb=n=>n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,'')+' TB':Math.round(n*10)/10+' GB';
+// تاريخ الإضافة: من حقل added، أو من رقم اللعبة لأن بيه وقت الإضافة
+function when(g){if(g.added)return Date.parse(g.added)||0;const t=parseInt(String(g.id).slice(0,8),36);return t>1.6e12&&t<Date.now()+864e5?t:0}
+const isNew=g=>{const t=when(g);return t&&Date.now()-t<NEW_DAYS*864e5};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+async function shareLink(url,title){try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(e.name=="AbortError")return}
+ try{await navigator.clipboard.writeText(url);toast("انتسخ الرابط ✓")}catch{prompt("انسخ الرابط:",url)}}
+const base=()=>location.href.split('#')[0];
+function showcase(){$('show').replaceChildren(...games.filter(g=>g.featured).map((g,i)=>{
  const d=(c,t)=>{const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e};
- const wrap=d('case'),box=d('box3d'),front=d('front'),img=new Image();img.src=g.cover;img.alt=g.title;
- box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(front);wrap.append(box);return wrap}))}
-function bar(){const n=document.getElementById('cn').value.trim(),list=games.filter(g=>sel.has(g.id));
- const text=list.length?(n?'الاسم: '+n+'\n':'')+'أريد هذه الألعاب:\n'+list.map((g,i)=>(i+1)+'- '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:'')).join('\n'):'';
- const a=document.getElementById('wa');a.href="https://wa.me/"+WA+(text?'?text='+encodeURIComponent(text):'');
+ const wrap=d('case'),box=d('box3d'),front=d('front'),spine=d('spine',g.platform),img=new Image();img.src=g.cover;img.alt=g.title;
+ if(g.platform=="PS5")spine.classList.add('ps5');
+ box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(spine,front);wrap.append(box);wrap.onclick=()=>openM(g.id);return wrap}))}
+function bar(){const n=$('cn').value.trim(),list=games.filter(g=>sel.has(g.id));store.set('cn',n);store.set('sel',[...sel].join(','));
+ const size=list.reduce((a,g)=>a+num(g.size),0),price=list.reduce((a,g)=>a+num(g.price),0),cap=num($('cap').value);
+ $('sum').hidden=!list.length;
+ $('sumt').textContent=list.length+' لعبة'+(size?' · '+iso(gb(size))+' من':'')+(price?' · '+money(price):'');
+ $('cap').hidden=!size;$('mtr').parentNode.hidden=!size;
+ $('mtr').style.width=Math.min(100,size/cap*100)+'%';$('mtr').classList.toggle('over',size>cap);
+ if(size>cap)$('sumt').textContent+=' ⚠️ أكبر من الهارد';
+ const text=list.length?(n?'الاسم: '+n+'\n':'')+'أريد هذه الألعاب:\n'+list.map((g,i)=>(i+1)+'- '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:'')+(num(g.size)?' - '+gb(num(g.size)):'')+(num(g.price)?' - '+money(num(g.price)):'')).join('\n')
+  +(size?'\nالمجموع: '+gb(size)+' (الهارد '+$('cap').selectedOptions[0].text+')':'')+(price?'\nالسعر الكلي: '+money(price):''):'';
+ const a=$('wa');a.href="https://wa.me/"+WA+(text?'?text='+encodeURIComponent(text):'');
  a.textContent=list.length?'إرسال ('+list.length+') واتساب':'واتساب'}
 function pick(id){sel.has(id)?sel.delete(id):sel.add(id);render()}
-document.getElementById('cn').oninput=bar;
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function load(){games=await (await fetch('games.json?t='+Date.now())).json();games.forEach(x=>x.cover=x.cover.replace(/^\//,''));showcase();render()}
+$('cn').value=store.get('cn');$('cap').value=store.get('cap')||"1000";
+$('cn').oninput=bar;$('cap').onchange=()=>{store.set('cap',$('cap').value);bar()};
+$('clr').onclick=()=>{if(confirm("مسح كل الاختيارات؟")){sel.clear();render()}};
+$('share').onclick=()=>shareLink(base()+'#g='+[...sel].join(','),'ألعاب مختارة');
+$('wa').onclick=()=>{if(window.goatcounter&&goatcounter.count)games.filter(g=>sel.has(g.id)).forEach(g=>goatcounter.count({path:'طلب/'+g.platform+'/'+g.title,title:g.title,event:true}))};
+function list(){const q=$('q').value.trim().toLowerCase().replace(/\s+/g,' ');
+ let l=games.filter(g=>(tab=="all"||g.platform==tab)&&(!hf||String(g.hdd)==hf)&&g.title.toLowerCase().includes(q));
+ if(sort=="az")l=[...l].sort((a,b)=>a.title.localeCompare(b.title));
+ else if(sort=="hdd")l=[...l].sort((a,b)=>num(a.hdd)-num(b.hdd)||a.title.localeCompare(b.title));
+ else l=[...l].sort((a,b)=>when(b)-when(a));return l}
+async function load(){
+ try{const r=await fetch('games.json?t='+Date.now());if(!r.ok)throw 0;games=await r.json()}
+ catch{$('empty').hidden=false;$('empty').innerHTML='تعذّر تحميل الألعاب، تأكد من الإنترنت وحدّث الصفحة<br><br><button class="btn" onclick="location.reload()">تحديث</button>';return}
+ games.forEach(x=>x.cover=String(x.cover||'').replace(/^\//,''));
+ const ids=new Set(games.map(g=>g.id));[...sel].forEach(id=>ids.has(id)||sel.delete(id));
+ readHash();showcase();render()}
+function readHash(){const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('g')){h.get('g').split(',').forEach(id=>games.some(g=>g.id==id)&&sel.add(id));toast("تم تحديد الألعاب من الرابط")}
+ if(h.get('game'))setTimeout(()=>openM(h.get('game')),50);
+ if(h.get('g')||h.get('game'))history.replaceState(null,'',base())}
 function render(){
- const q=document.getElementById('q').value.trim().toLowerCase();
  const c={all:games.length,PS5:games.filter(g=>g.platform=="PS5").length,PS4:games.filter(g=>g.platform=="PS4").length};
- document.getElementById('tabs').innerHTML=[["all","الكل"],["PS5","PS5"],["PS4","PS4"]].map(([k,l])=>
+ $('tabs').innerHTML=[["all","الكل"],["PS5","PS5"],["PS4","PS4"]].map(([k,l])=>
   `<div class="tab ${tab==k?'on':''}" onclick="tab='${k}';render()">${l}<small>${c[k]}</small></div>`).join("");
- const list=games.filter(g=>(tab=="all"||g.platform==tab)&&g.title.toLowerCase().includes(q));
- document.getElementById('empty').hidden=list.length>0;
- document.getElementById('empty').textContent=games.length?"لا توجد نتائج":"لا توجد ألعاب بعد";
- document.getElementById('grid').innerHTML=list.map(g=>`<div class="card">
-  <div class="cover" onclick="openM('${g.id}')"><img loading="lazy" src="${esc(g.cover)}" alt="${esc(g.title)}">
-  <span class="badge">${g.platform}</span>${g.trailer?'<div class="play">▶</div>':''}</div>
-  <div class="body"><div class="name">${esc(g.title)}</div>${g.hdd?`<div style="color:var(--gold);font-weight:700;font-size:13px">هارد رقم ${esc(g.hdd)}</div>`:''}
-  <button class="btn" style="padding:8px${sel.has(g.id)?';background:#16a34a':''}" onclick="pick('${g.id}')">${sel.has(g.id)?'✓ تم الاختيار':'اختيار'}</button></div></div>`).join("");bar();
+ const hs=[...new Set(games.map(g=>num(g.hdd)).filter(Boolean))].sort((a,b)=>a-b);if(hf&&!hs.includes(+hf))hf="";
+ $('hf').innerHTML='<option value="">كل الهاردات</option>'+hs.map(h=>`<option value="${h}" ${hf==h?'selected':''}>هارد رقم ${h}</option>`).join('');
+ $('hf').hidden=!hs.length;
+ const l=list(),all=hf&&l.length&&l.every(g=>sel.has(g.id));
+ $('allh').hidden=!hf||!l.length;$('allh').textContent=all?'إلغاء اختيار هارد '+hf:'✓ اختر كل ألعاب هارد '+hf;
+ $('empty').hidden=l.length>0;$('empty').textContent=games.length?"لا توجد نتائج":"لا توجد ألعاب بعد";
+ $('grid').innerHTML=l.map(g=>`<div class="card${sel.has(g.id)?' sel':''}">
+  <div class="cover" onclick="openM('${esc(g.id)}')"><img loading="lazy" src="${esc(g.cover)}" alt="${esc(g.title)}">
+  <span class="badge">${esc(g.platform)}</span>${isNew(g)?'<span class="badge new">جديد</span>':''}${g.trailer?'<div class="play">▶</div>':''}</div>
+  <div class="body"><div class="name">${esc(g.title)}</div>
+  <div class="meta">${g.hdd?`<span style="color:var(--gold)">هارد ${esc(g.hdd)}</span>`:''}${num(g.size)?`<span dir="ltr">${gb(num(g.size))}</span>`:''}${num(g.price)?`<span>${money(num(g.price))}</span>`:''}</div>
+  ${g.note?`<div class="note">${esc(g.note)}</div>`:''}
+  <button class="btn" style="padding:8px${sel.has(g.id)?';background:#16a34a':''}" onclick="pick('${esc(g.id)}')">${sel.has(g.id)?'✓ تم الاختيار':'اختيار'}</button></div></div>`).join("");bar();
 }
-function openM(id){const g=games.find(x=>x.id==id);if(!g)return;
- document.getElementById('mt').textContent=g.title;
- document.getElementById('mv').innerHTML=g.trailer?`<iframe src="https://www.youtube.com/embed/${g.trailer}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`
+$('allh').onclick=()=>{const l=list(),all=l.every(g=>sel.has(g.id));l.forEach(g=>all?sel.delete(g.id):sel.add(g.id));render()};
+$('sort').onchange=()=>{sort=$('sort').value;render()};$('hf').onchange=()=>{hf=$('hf').value;render()};
+let cur=null;
+function openM(id){const g=games.find(x=>x.id==id);if(!g)return;cur=g;
+ $('mt').textContent=g.title;
+ $('mv').innerHTML=g.trailer?`<iframe src="https://www.youtube.com/embed/${esc(g.trailer)}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`
   :`<img src="${esc(g.cover)}" style="width:100%;height:100%;object-fit:contain">`;
- document.getElementById('m').classList.add('open')}
-function closeM(){document.getElementById('m').classList.remove('open');document.getElementById('mv').innerHTML=""}
-document.getElementById('m').onclick=e=>{if(e.target.id=="m")closeM()};
-document.getElementById('q').oninput=render;load();
+ $('m').classList.add('open')}
+$('mshare').onclick=()=>cur&&shareLink(base()+'#game='+encodeURIComponent(cur.id),cur.title);
+function closeM(){$('m').classList.remove('open');$('mv').innerHTML="";cur=null}
+$('m').onclick=e=>{if(e.target.id=="m")closeM()};
+document.addEventListener('keydown',e=>{if(e.key=="Escape")closeM()});
+$('q').oninput=render;load();
+// تثبيت كتطبيق
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true};
+if(GC){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';document.head.append(s)}
 </script></body></html>
