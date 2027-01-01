@@ -1,5 +1,501 @@
 [
   {
+    "id": "mydbpz120",
+    "title": "Assassin's Creed® Valhalla",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbpz120.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq0ym1",
+    "title": "ASTRO BOT Haider Kiara [PPSA21564] v01.007.000 (FW 9.00)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq0ym1.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq2er2",
+    "title": "Atomic Heart",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq2er2.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq3xd3",
+    "title": "Avatar Frontiers of Pandora™",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq3xd3.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq5lf4",
+    "title": "Battlefield™ 6 [PPSA19534] v01.000.016 (FW 9.00)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq5lf4.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq6uy5",
+    "title": "Blasphemous 2",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq6uy5.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq86v6",
+    "title": "Borderlands®4",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq86v6.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbq9uk7",
+    "title": "Call of Duty® [PPSA01649] v01.113.000 (FW 11.00)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbq9uk7.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqbft8",
+    "title": "Clair Obscur Expedition 33",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqbft8.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqd339",
+    "title": "CONTROL Resonant [PPSA34547] v01.300.300 (FW 12.00)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqd339.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqel810",
+    "title": "Control Ultimate Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqel810.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqfxd11",
+    "title": "Crimson Desert",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqfxd11.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqhjg12",
+    "title": "Crimson Desert Enhanced [PPSA25286] v01.000.568 (FW 13.00)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqhjg12.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqixe13",
+    "title": "Cronos The New Dawn",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqixe13.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqkcv14",
+    "title": "Cyberpunk 2077",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqkcv14.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqlrq15",
+    "title": "Dead Cells",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqlrq15.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqn7316",
+    "title": "Dead Island 2",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqn7316.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqorq17",
+    "title": "Dead Space™",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqorq17.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqq7818",
+    "title": "DEATHLOOP",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqq7818.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqrrq19",
+    "title": "Demon's Souls",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqrrq19.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqtu320",
+    "title": "Devil May Cry 5 Special Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqtu320.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqvhd21",
+    "title": "Disney•Pixar Toy Story 2 Buzz Lightyear to the Rescue!",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqvhd21.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqwtp22",
+    "title": "DRAGON BALL Z KAKAROT",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqwtp22.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqybo23",
+    "title": "DRAGON BALL Sparking! ZERO",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqybo23.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbqzu224",
+    "title": "ELDEN RING™",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbqzu224.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbr1bq25",
+    "title": "Evil West",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbr1bq25.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbr32e26",
+    "title": "Ghost of Tsushima",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbr32e26.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbr4ez27",
+    "title": "Ghostwire Tokyo",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbr4ez27.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbr5wm28",
+    "title": "Grand Theft Auto III – The Definitive Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbr5wm28.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbr7bz29",
+    "title": "Grand Theft Auto San Andreas – The Definitive Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbr7bz29.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbr8of30",
+    "title": "Grand Theft Auto Vice City – The Definitive Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbr8of30.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrapg31",
+    "title": "Hell Is Us",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrapg31.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrcmq32",
+    "title": "Hello Neighbor 2",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrcmq32.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbre1o33",
+    "title": "High On Life 2",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbre1o33.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrfnk34",
+    "title": "HITMAN 3",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrfnk34.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrhlr35",
+    "title": "Kena Bridge of Spirits",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrhlr35.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrjfa36",
+    "title": "Lies of P",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrjfa36.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrkuw37",
+    "title": "Lost Soul Aside",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrkuw37.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrmb338",
+    "title": "Marvel's Spider-Man Remastered",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrmb338.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrnoe39",
+    "title": "Marvel's Spider-Man Miles Morales",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrnoe39.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrp9140",
+    "title": "Marvel's Wolverine [PPSA03671] v01.001.005 (FW 13.60)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrp9140.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrqii41",
+    "title": "Minecraft",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrqii41.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrs0h42",
+    "title": "Mortal Kombat Legacy Kollection",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrs0h42.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrtd843",
+    "title": "Mortal Shell Enhanced Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrtd843.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbruth44",
+    "title": "Need for Speed™ Unbound",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbruth44.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrw7745",
+    "title": "NINJA GAIDEN 2 Black",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrw7745.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrxjh46",
+    "title": "REANIMAL",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrxjh46.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbrzyg47",
+    "title": "RESIDENT EVIL 2",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbrzyg47.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbs1kj48",
+    "title": "Resident Evil 4",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbs1kj48.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbs3uv49",
+    "title": "RESIDENT EVIL 7 biohazard Gold Edition",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbs3uv49.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbs5cv50",
+    "title": "Resident Evil Village",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbs5cv50.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbs6xp51",
+    "title": "SILENT HILL 2",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbs6xp51.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbs8a152",
+    "title": "SILENT HILL f",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbs8a152.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbs9s253",
+    "title": "Sniper Elite 5",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbs9s253.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbsbd554",
+    "title": "Sniper Elite Resistance",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbsbd554.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbscux55",
+    "title": "Sonic Racing CrossWorlds",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbscux55.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbsell56",
+    "title": "Stellar Blade",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbsell56.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbsg0p57",
+    "title": "The Callisto Protocol™",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbsg0p57.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbshio58",
+    "title": "The First Berserker Khazan",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbshio58.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbsj3h59",
+    "title": "The Medium",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbsj3h59.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbskox60",
+    "title": "Uncharted™ Legacy of Thieves Collection [PPSA05684] v01.002.000 (FW 4.00)",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbskox60.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydbsmfh61",
+    "title": "WUCHANG Fallen Feathers",
+    "platform": "PS5",
+    "hdd": 3,
+    "cover": "covers/mydbsmfh61.jpg",
+    "trailer": ""
+  },
+  {
     "id": "mycuq0wt0",
     "title": "Star Wars Outlaws",
     "platform": "PS5",
