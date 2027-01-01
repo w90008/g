@@ -6,12 +6,11 @@
 <div class="lbl">المفتاح (Token)</div><input id="tok" type="password" dir="ltr">
 <p style="margin-top:12px"><button class="btn" id="in">دخول</button></p></div>
 <div id="app" hidden>
-<div class="panel"><h3>إضافة لعبة</h3>
-<div class="lbl">اسم اللعبة</div><input id="title">
-<div class="lbl">الجهاز</div><select id="plat"><option>PS5</option><option>PS4</option></select>
-<div class="lbl">صورة الغلاف</div><input id="file" type="file" accept="image/*">
-<div class="lbl">رابط المقطع من يوتيوب (اختياري)</div><input id="tr" dir="ltr">
-<p style="margin-top:12px"><button class="btn" id="add">إضافة</button></p></div>
+<div class="panel"><h3>إضافة ألعاب</h3>
+<div class="lbl">مفتاح Gemini (للتعرف على الاسم)</div><input id="gkey" type="password" dir="ltr">
+<div class="lbl">صور الأغلفة (تكدر تختار أكثر من وحدة)</div><input id="files" type="file" accept="image/*" multiple>
+<div id="queue"></div>
+<p style="margin-top:12px"><button class="btn" id="add">إضافة الكل</button></p></div>
 <div class="panel"><h3>الألعاب</h3><div style="overflow-x:auto"><table><tbody id="tb"></tbody></table></div></div></div>
 <div class="msg" id="msg"></div></div>
 <script>
@@ -48,14 +47,43 @@ async function login(){repo=$('repo').value.trim();tok=$('tok').value.trim()||st
  try{games=(await read()).list;store.set('repo',repo);store.set('tok',tok);$('login').hidden=true;$('app').hidden=$('out').hidden=false;msg("");draw()}
  catch(e){msg("تعذّر الدخول: "+e.message)}}
 $('in').onclick=login;$('out').onclick=()=>{store.set('tok',"");location.reload()};
+const MODEL="gemini-3.6-flash";let queue=[],reading=0;
+$('gkey').value=store.get('gkey');$('gkey').onchange=()=>store.set('gkey',$('gkey').value.trim());
+async function recognize(data){
+ const key=$('gkey').value.trim();if(!key)throw new Error("ماكو مفتاح Gemini");
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{method:"POST",
+  headers:{"Content-Type":"application/json","x-goog-api-key":key},
+  body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:"image/jpeg",data}},
+   {text:'This is a PlayStation game cover. Reply as JSON {"title":"official English game title","platform":"PS4 or PS5"}. Use an empty title if unsure.'}]}],
+   generationConfig:{responseMimeType:"application/json"}})});
+ if(!r.ok)throw new Error(r.status==429?"خلص الحد المجاني، انتظر شوية":"خطأ Gemini "+r.status);
+ const j=await r.json();return JSON.parse(j.candidates[0].content.parts.map(p=>p.text||"").join(""))}
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+$('files').onchange=async()=>{const files=[...$('files').files];$('files').value="";reading++;
+ for(const file of files){try{
+  const data=await shrink(file),box=el('div',{className:'panel'}),img=el('img',{src:'data:image/jpeg;base64,'+data,width:80});
+  const title=el('input',{placeholder:"اسم اللعبة"}),plat=el('select'),tr=el('input',{placeholder:"رابط يوتيوب (اختياري)",dir:"ltr"});
+  plat.append(el('option',{textContent:'PS5'}),el('option',{textContent:'PS4'}));
+  const note=el('div',{className:'msg',textContent:"جارٍ التعرف..."}),del=el('button',{className:'btn red',textContent:"إزالة"});
+  const item={data,title,plat,tr,box};del.onclick=()=>{queue=queue.filter(x=>x!==item);box.remove()};
+  box.append(img,title,plat,tr,note,del);$('queue').append(box);queue.push(item);
+  try{const g=await recognize(data);if(!title.value)title.value=g.title||"";if(g.platform=="PS4")plat.value="PS4";
+   note.textContent=title.value?"تأكد من الاسم":"ما عرفها، اكتب الاسم"}
+  catch(e){note.textContent=e.message+"، اكتب الاسم يدوياً"}
+ }catch(e){msg(file.name+": "+e.message)}}
+ reading--};
 $('add').onclick=()=>run(async()=>{
- const title=$('title').value.trim(),file=$('file').files[0],t=$('tr').value.trim();
- if(!title||!file)throw new Error("الاسم والغلاف مطلوبان");
- const m=t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
- if(t&&!m)throw new Error("رابط يوتيوب غير صحيح");
- const id=Date.now().toString(36),cover=`covers/${id}.jpg`;
- await gh(cover,'PUT',{message:"إضافة غلاف",content:await shrink(file)});
- await change(l=>[{id,title,platform:$('plat').value,cover,trailer:m?m[1]:""},...l]);
- $('title').value=$('file').value=$('tr').value=""});
+ if(reading)throw new Error("انتظر لحد ما يخلص التعرف");
+ if(!queue.length)throw new Error("اختار صور أولاً");
+ const batch=[...queue],yt=t=>t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+ for(const q of batch){if(!q.title.value.trim())throw new Error("أكو لعبة بدون اسم");
+  if(q.tr.value.trim()&&!yt(q.tr.value))throw new Error("رابط يوتيوب غير صحيح: "+q.title.value)}
+ const added=[];
+ for(const [n,q] of batch.entries()){msg(`رفع ${n+1} من ${batch.length}...`);
+  const id=Date.now().toString(36)+n,cover=`covers/${id}.jpg`;
+  await gh(cover,'PUT',{message:"إضافة غلاف",content:q.data});
+  const m=yt(q.tr.value);added.push({id,title:q.title.value.trim(),platform:q.plat.value,cover,trailer:m?m[1]:""})}
+ await change(l=>[...added,...l]);
+ batch.forEach(q=>q.box.remove());queue=queue.filter(x=>!batch.includes(x))});
 login();
 </script></body></html>
