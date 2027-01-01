@@ -55,3 +55,5 @@ td img{width:46px;height:68px;object-fit:cover;border-radius:6px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
 .stat b{display:block;font-size:28px;color:var(--gold)}
 [hidden]{display:none!important}
+.cover img,td img,.panel img{object-fit:contain}
+.panel img{height:auto;display:block}
