@@ -8,6 +8,7 @@
 <div id="app" hidden>
 <div class="panel"><h3>إضافة ألعاب</h3>
 <div class="lbl">الجهاز (إذا ما مكتوب باسم الصورة)</div><select id="defp"><option>PS5</option><option>PS4</option></select>
+<div class="lbl">رقم الهارد لهذه الوجبة</div><input id="hdd" type="number" min="1" value="1">
 <div class="lbl">صور الأغلفة (تكدر تختار أكثر من وحدة)</div><input id="files" type="file" accept="image/*" multiple>
 <div id="queue"></div>
 <p style="margin-top:12px"><button class="btn" id="add">إضافة الكل</button></p></div>
@@ -37,19 +38,19 @@ function shrink(file){return new Promise((ok,no)=>{const i=new Image();i.onload=
  const k=Math.min(1,600/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;
  c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1]);URL.revokeObjectURL(i.src)};
  i.onerror=()=>no(new Error("الصورة غير مدعومة"));i.src=URL.createObjectURL(file)})}
-function draw(){$('tb').replaceChildren(...games.map(g=>{const tr=document.createElement('tr');
+function draw(){$('hdd').value=Math.max(0,...games.map(g=>g.hdd||0))+1;$('tb').replaceChildren(...games.map(g=>{const tr=document.createElement('tr');
  const img=new Image();img.src=`https://raw.githubusercontent.com/${repo}/HEAD/${g.cover.replace(/^\//,'')}`;
  const del=document.createElement('button');del.className="btn red";del.textContent="حذف";
  del.onclick=()=>{if(confirm("حذف "+g.title+"؟"))run(async()=>{await change(l=>l.filter(x=>x.id!=g.id));
   const p=g.cover.replace(/^\//,'');if(p.startsWith('covers/'))try{const f=await gh(p);await gh(p,'DELETE',{message:"حذف غلاف",sha:f.sha})}catch{}})};
- [img,g.title,g.platform,del].forEach(x=>{const td=document.createElement('td');td.append(x);tr.append(td)});return tr}))}
+ [img,g.title,g.platform,g.hdd?'هارد رقم '+g.hdd:'',del].forEach(x=>{const td=document.createElement('td');td.append(x);tr.append(td)});return tr}))}
 async function login(){repo=$('repo').value.trim();tok=$('tok').value.trim()||store.get('tok');if(!repo||!tok)return;
  try{games=(await read()).list;store.set('repo',repo);store.set('tok',tok);$('login').hidden=true;$('app').hidden=$('out').hidden=false;msg("");draw()}
  catch(e){msg("تعذّر الدخول: "+e.message)}}
 $('in').onclick=login;$('out').onclick=()=>{store.set('tok',"");location.reload()};
 let queue=[],reading=0;
 function fromName(n){const p=(n.match(/ps\s?([45])/i)||[])[1];
- const title=n.replace(/\.[^.]+$/,'').replace(/[\[(]?\bps\s?[45]\b[\])]?/ig,' ').replace(/ps[45](?![a-z0-9])/ig,' ').replace(/_+/g,' ').replace(/\s+/g,' ').replace(/^[\s-]+|[\s-]+$/g,'');
+ const title=n.replace(/\.[^.]+$/,'').replace(/_+/g,' ').replace(/[\s.\-\[(]+by\b.*$/i,'').replace(/[\[(]?\bps\s?[45]\b[\])]?/ig,' ').replace(/ps[45](?![a-z0-9])/ig,' ').replace(/_+/g,' ').replace(/\s+/g,' ').replace(/^[\s-]+|[\s-]+$/g,'');
  return {title,platform:p?'PS'+p:""}}
 function el(tag,props){return Object.assign(document.createElement(tag),props)}
 $('files').onchange=async()=>{const files=[...$('files').files];$('files').value="";reading++;
@@ -66,6 +67,7 @@ $('files').onchange=async()=>{const files=[...$('files').files];$('files').value
 $('add').onclick=()=>run(async()=>{
  if(reading)throw new Error("انتظر لحد ما تجهز الصور");
  if(!queue.length)throw new Error("اختار صور أولاً");
+ const hdd=Number($('hdd').value);if(!Number.isInteger(hdd)||hdd<1)throw new Error("اكتب رقم الهارد");
  const batch=[...queue],yt=t=>t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
  for(const q of batch){if(!q.title.value.trim())throw new Error("أكو لعبة بدون اسم");
   if(q.tr.value.trim()&&!yt(q.tr.value))throw new Error("رابط يوتيوب غير صحيح: "+q.title.value)}
@@ -73,7 +75,7 @@ $('add').onclick=()=>run(async()=>{
  for(const [n,q] of batch.entries()){msg(`رفع ${n+1} من ${batch.length}...`);
   const id=Date.now().toString(36)+n,cover=`covers/${id}.jpg`;
   await gh(cover,'PUT',{message:"إضافة غلاف",content:q.data});
-  const m=yt(q.tr.value);added.push({id,title:q.title.value.trim(),platform:q.plat.value,cover,trailer:m?m[1]:""})}
+  const m=yt(q.tr.value);added.push({id,title:q.title.value.trim(),platform:q.plat.value,hdd,cover,trailer:m?m[1]:""})}
  await change(l=>[...added,...l]);
  batch.forEach(q=>q.box.remove());queue=queue.filter(x=>!batch.includes(x))});
 login();
