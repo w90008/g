@@ -38,7 +38,8 @@
     "platform": "PS5",
     "hdd": 9,
     "cover": "covers/myde920r4.jpg",
-    "trailer": ""
+    "trailer": "",
+    "featured": true
   },
   {
     "id": "myde93u15",
