@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>محمد خالد للشروحات — معرض ألعاب PS4 و PS5</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><div class="brand">محمد خالد للشروحات</div><a class="btn ghost" href="admin.html">لوحة التحكم</a></header>
+<h1>معرض ألعاب PS4 و PS5</h1>
+<input id="q" placeholder="ابحث عن لعبة...">
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>لا توجد ألعاب بعد</div>
+</div>
+<div class="modal" id="m"><div class="box"><div class="head"><b id="mt"></b><button class="x" onclick="closeM()">×</button></div>
+<div class="video" id="mv"></div></div></div>
+<a class="wa" id="wa" target="_blank">واتساب</a>
+<script>
+const WA="9647714434273";let games=[],tab="all";
+document.getElementById('wa').href="https://wa.me/"+WA;
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){games=await (await fetch('games.json?t='+Date.now())).json();games.forEach(x=>x.cover=x.cover.replace(/^\//,''));render()}
+function render(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const c={all:games.length,PS5:games.filter(g=>g.platform=="PS5").length,PS4:games.filter(g=>g.platform=="PS4").length};
+ document.getElementById('tabs').innerHTML=[["all","الكل"],["PS5","PS5"],["PS4","PS4"]].map(([k,l])=>
+  `<div class="tab ${tab==k?'on':''}" onclick="tab='${k}';render()">${l}<small>${c[k]}</small></div>`).join("");
+ const list=games.filter(g=>(tab=="all"||g.platform==tab)&&g.title.toLowerCase().includes(q));
+ document.getElementById('empty').hidden=list.length>0;
+ document.getElementById('empty').textContent=games.length?"لا توجد نتائج":"لا توجد ألعاب بعد";
+ document.getElementById('grid').innerHTML=list.map(g=>`<div class="card">
+  <div class="cover" onclick="openM('${g.id}')"><img loading="lazy" src="${esc(g.cover)}" alt="${esc(g.title)}">
+  <span class="badge">${g.platform}</span>${g.trailer?'<div class="play">▶</div>':''}</div>
+  <div class="body"><div class="name">${esc(g.title)}</div>
+  <a class="btn" style="text-align:center;padding:8px" target="_blank"
+   href="https://wa.me/${WA}?text=${encodeURIComponent('أريد لعبة: '+g.title+' ('+g.platform+')')}">اختيار</a></div></div>`).join("");
+}
+function openM(id){const g=games.find(x=>x.id==id);if(!g)return;
+ document.getElementById('mt').textContent=g.title;
+ document.getElementById('mv').innerHTML=g.trailer?`<iframe src="https://www.youtube.com/embed/${g.trailer}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`
+  :`<img src="${esc(g.cover)}" style="width:100%;height:100%;object-fit:contain">`;
+ document.getElementById('m').classList.add('open')}
+function closeM(){document.getElementById('m').classList.remove('open');document.getElementById('mv').innerHTML=""}
+document.getElementById('m').onclick=e=>{if(e.target.id=="m")closeM()};
+document.getElementById('q').oninput=render;load();
+</script></body></html>
