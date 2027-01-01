@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>محمد خالد للشروحات — معرض ألعاب PS4 و PS5</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<header><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div></header>
+<header style="flex-wrap:wrap"><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div><div id="show"></div></header>
 <h1>معرض ألعاب PS4 و PS5</h1>
 <input id="q" placeholder="ابحث عن لعبة...">
 <div class="tabs" id="tabs"></div>
@@ -17,6 +17,10 @@
 <script>
 const WA="9647714434273";let games=[],tab="all";
 const sel=new Set();
+function showcase(){document.getElementById('show').replaceChildren(...games.filter(g=>g.featured).map((g,i)=>{
+ const d=(c,t)=>{const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e};
+ const wrap=d('case'),box=d('box3d'),front=d('front'),img=new Image();img.src=g.cover;img.alt=g.title;
+ box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(front,d('spine',g.platform));wrap.append(box);return wrap}))}
 function bar(){const n=document.getElementById('cn').value.trim(),list=games.filter(g=>sel.has(g.id));
  const text=list.length?(n?'الاسم: '+n+'\n':'')+'أريد هذه الألعاب:\n'+list.map((g,i)=>(i+1)+'- '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:'')).join('\n'):'';
  const a=document.getElementById('wa');a.href="https://wa.me/"+WA+(text?'?text='+encodeURIComponent(text):'');
@@ -24,7 +28,7 @@ function bar(){const n=document.getElementById('cn').value.trim(),list=games.fil
 function pick(id){sel.has(id)?sel.delete(id):sel.add(id);render()}
 document.getElementById('cn').oninput=bar;
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function load(){games=await (await fetch('games.json?t='+Date.now())).json();games.forEach(x=>x.cover=x.cover.replace(/^\//,''));render()}
+async function load(){games=await (await fetch('games.json?t='+Date.now())).json();games.forEach(x=>x.cover=x.cover.replace(/^\//,''));showcase();render()}
 function render(){
  const q=document.getElementById('q').value.trim().toLowerCase();
  const c={all:games.length,PS5:games.filter(g=>g.platform=="PS5").length,PS4:games.filter(g=>g.platform=="PS4").length};
