@@ -1,5 +1,117 @@
 [
   {
+    "id": "mydcpv2j0",
+    "title": "A Quiet Place The Road Ahead",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcpv2j0.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcpwhl1",
+    "title": "Dead Rising Deluxe Remaster",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcpwhl1.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcpxxt2",
+    "title": "DIRT5",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcpxxt2.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcpzfg3",
+    "title": "Ghostrunner 2",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcpzfg3.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq0xw4",
+    "title": "Ghostrunner 2",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq0xw4.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq24g5",
+    "title": "GreedFall",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq24g5.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq3jw6",
+    "title": "Kingdom Come Deliverance II",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq3jw6.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq4ta7",
+    "title": "Lords of the Fallen",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq4ta7.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq65n8",
+    "title": "ON THE ROAD - The Truck Simulator",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq65n8.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq7i19",
+    "title": "Scorn",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq7i19.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcq9bh10",
+    "title": "Sifu",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcq9bh10.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcqc0b11",
+    "title": "Spirit of the North Enhanced Edition",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcqc0b11.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcqf5x12",
+    "title": "Split Fiction",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcqf5x12.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcqhc713",
+    "title": "STAR WARS Jedi Fallen Order™ [PPSA02198] v01.003.000 (FW 2.00)",
+    "platform": "PS5",
+    "hdd": 6,
+    "cover": "covers/mydcqhc713.jpg",
+    "trailer": ""
+  },
+  {
     "id": "mydcjual0",
     "title": "Alan Wake 2",
     "platform": "PS5",
