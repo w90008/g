@@ -1,5 +1,85 @@
 [
   {
+    "id": "mydcjual0",
+    "title": "Alan Wake 2",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydcjual0.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcjxkl1",
+    "title": "Flintlock The Siege of Dawn",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydcjxkl1.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydcjz9y2",
+    "title": "Horizon Zero Dawn™ Remastered",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydcjz9y2.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck12w3",
+    "title": "NINJA GAIDEN 4",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck12w3.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck2he4",
+    "title": "Nioh 3",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck2he4.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck4305",
+    "title": "No Man's Sky",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck4305.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck5dm6",
+    "title": "SONIC FRONTIERS",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck5dm6.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck6rr7",
+    "title": "SONIC SUPERSTARS",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck6rr7.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck8ce8",
+    "title": "WILD HEARTS",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck8ce8.jpg",
+    "trailer": ""
+  },
+  {
+    "id": "mydck9p09",
+    "title": "WWE 2K26",
+    "platform": "PS5",
+    "hdd": 5,
+    "cover": "covers/mydck9p09.jpg",
+    "trailer": ""
+  },
+  {
     "id": "mydca7200",
     "title": "A Plague Tale Innocence",
     "platform": "PS5",
