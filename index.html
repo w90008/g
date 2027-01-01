@@ -20,7 +20,7 @@ const sel=new Set();
 function showcase(){document.getElementById('show').replaceChildren(...games.filter(g=>g.featured).map((g,i)=>{
  const d=(c,t)=>{const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e};
  const wrap=d('case'),box=d('box3d'),front=d('front'),img=new Image();img.src=g.cover;img.alt=g.title;
- box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(front,d('spine',g.platform));wrap.append(box);return wrap}))}
+ box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(front);wrap.append(box);return wrap}))}
 function bar(){const n=document.getElementById('cn').value.trim(),list=games.filter(g=>sel.has(g.id));
  const text=list.length?(n?'الاسم: '+n+'\n':'')+'أريد هذه الألعاب:\n'+list.map((g,i)=>(i+1)+'- '+g.title+' ('+g.platform+')'+(g.hdd?' - هارد رقم '+g.hdd:'')).join('\n'):'';
  const a=document.getElementById('wa');a.href="https://wa.me/"+WA+(text?'?text='+encodeURIComponent(text):'');

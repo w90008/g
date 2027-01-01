@@ -66,3 +66,12 @@ td img{width:46px;height:68px;object-fit:cover;border-radius:6px}
 .spine{left:-8px;width:16px;transform:rotateY(-90deg);background:#0a4bb5;color:#fff;font:700 11px sans-serif;writing-mode:vertical-rl;text-align:center;line-height:16px}
 @keyframes swing{from{transform:rotateY(-10deg)}to{transform:rotateY(45deg)}}
 @media (prefers-reduced-motion:reduce){.box3d{animation:none;transform:rotateY(25deg)}}
+/* شكل علبة اللعبة الحقيقية */
+.cover,.front{border:solid rgba(150,200,255,.55);border-width:5px 5px 5px 10px;border-radius:4px 9px 9px 4px;box-shadow:inset 3px 0 0 rgba(255,255,255,.5),0 10px 22px #0009;background:#0b1024}
+.cover{aspect-ratio:auto;margin:8px}
+.cover img{height:auto}
+.cover::after,.front::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.28),transparent 28%,transparent 75%,rgba(255,255,255,.1))}
+.case,.box3d{width:auto}
+.front{position:relative;width:auto;transform:none}
+.front img{width:auto;display:block}
+@keyframes swing{from{transform:rotateY(-18deg)}to{transform:rotateY(22deg)}}
