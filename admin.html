@@ -1,27 +1,46 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><div class="wrap">
 <header><div class="brand">لوحة التحكم</div><div><a class="btn ghost" href="./">المعرض</a> <button class="btn ghost" id="out" hidden>خروج</button></div></header>
 <div class="panel" id="login"><div class="lbl">المستودع (اسمك/اسم-المستودع)</div><input id="repo" dir="ltr">
 <div class="lbl">المفتاح (Token)</div><input id="tok" type="password" dir="ltr">
+<p class="hint">🔒 للأمان: سوّ المفتاح من GitHub ← Settings ← Developer settings ← Fine-grained tokens. اختار هذا المستودع فقط، وصلاحية <b>Contents: Read and write</b> فقط، وحط له تاريخ انتهاء. المفتاح ينحفظ بهذا المتصفح فقط، فلا تدخل من جهاز غيرك، واضغط "خروج" إذا الجهاز مو إلك.</p>
 <p style="margin-top:12px"><button class="btn" id="in">دخول</button></p></div>
 <div id="app" hidden>
+<div class="stats" id="st"></div><div class="hdds" id="hd"></div>
 <div class="panel"><h3>إضافة ألعاب</h3>
-<div class="lbl">الجهاز (إذا ما مكتوب باسم الصورة)</div><select id="defp"><option>PS5</option><option>PS4</option></select>
-<div class="lbl">رقم الهارد لهذه الوجبة</div><input id="hdd" type="number" min="1" value="1">
+<div class="row"><div><div class="lbl">الجهاز (إذا ما مكتوب باسم الصورة)</div><select id="defp"><option>PS5</option><option>PS4</option></select></div>
+<div><div class="lbl">رقم الهارد لهذه الوجبة</div><input id="hdd" type="number" min="1" value="1"></div></div>
 <div class="lbl">صورة شريط PS5 (اختياري، تنحفظ مرة وحدة)</div><input id="band" type="file" accept="image/*">
+<div class="lbl">الغلاف المفرغ PS5 (ترفعه مرة وحدة)</div><input id="case" type="file" accept="image/*">
 <div class="lbl">صور الأغلفة (تكدر تختار أكثر من وحدة)</div><input id="files" type="file" accept="image/*" multiple>
+<div class="lbl">أو اكتب اسم اللعبة وجيب غلافها من ويكيبيديا</div>
+<div style="display:flex;gap:8px"><input id="wq" placeholder="مثال: Elden Ring" dir="ltr"><button class="btn" id="wb" style="white-space:nowrap">جلب الغلاف</button></div>
+<div class="pick" id="wp"></div>
+<details class="hint"><summary>مفتاح يوتيوب (اختياري) لاختيار التريلر من الصور</summary>
+بدون مفتاح، زر "🔎 يوتيوب" يفتح نتائج البحث وتنسخ الرابط بنفسك. ويه مفتاح YouTube Data API من Google Cloud تطلع التريلرات هنا وتختار بضغطة. ينحفظ بهذا المتصفح فقط.
+<input id="ytk" type="password" dir="ltr" placeholder="YouTube API key" style="margin-top:6px"></details>
 <div id="queue"></div>
 <p style="margin-top:12px"><button class="btn" id="add">إضافة الكل</button></p></div>
 <div class="panel" id="ed" hidden></div>
-<div class="panel"><h3>الألعاب</h3><div style="overflow-x:auto"><table><tbody id="tb"></tbody></table></div></div></div>
+<div class="panel"><h3>الألعاب</h3>
+<div class="row" style="margin:10px 0"><input id="fq" placeholder="ابحث بالجدول..."><select id="fp"><option value="">كل الأجهزة</option><option>PS5</option><option>PS4</option></select><select id="fh"></select></div>
+<div class="row" style="margin-bottom:10px">
+<button class="btn red" id="bdel" disabled>حذف المحدد</button>
+<button class="btn ghost" id="bak">⬇️ تنزيل نسخة احتياطية</button>
+<button class="btn ghost" id="res">⬆️ استرجاع نسخة</button><input id="resf" type="file" accept=".json,application/json" hidden></div>
+<div style="overflow-x:auto"><table><thead><tr><th><input type="checkbox" id="all"></th><th></th><th>الاسم</th><th>الجهاز</th><th>الهارد</th><th>الحجم</th><th>السعر</th><th></th><th></th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
 <div class="msg" id="msg"></div></div>
 <script>
 const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
 const store={get(k){try{return localStorage.getItem(k)||""}catch{return ""}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-let repo="",tok="",games=[],busy=false;
+let repo="",tok="",games=[],busy=false;const picked=new Set();
+const num=v=>Number(v)||0,gb=n=>'\u2066'+(n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,'')+' TB':Math.round(n*10)/10+' GB')+'\u2069';
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,'');
 const owner=location.hostname.split('.')[0],first=location.pathname.split('/')[1];
 $('repo').value=store.get('repo')||(location.hostname.endsWith('github.io')?owner+'/'+(first&&!first.endsWith('.html')?first:owner+'.github.io'):"");
+$('ytk').value=store.get('ytk');$('ytk').oninput=()=>store.set('ytk',$('ytk').value.trim());
 async function gh(path,method="GET",body){
  const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{method,cache:"no-store",
   headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},body:body&&JSON.stringify(body)});
@@ -36,6 +55,7 @@ async function change(fn){const {list,sha}=await read();const next=fn(list);
  games=next;draw()}
 async function run(fn){if(busy)return;busy=true;msg("جارٍ التنفيذ...");
  try{await fn();msg("تم ✓ يظهر للزبائن خلال دقيقة أو أكثر")}catch(e){msg("تعذّر: "+e.message)}busy=false}
+async function delCover(g){const p=String(g.cover||'').replace(/^\//,'');if(p.startsWith('covers/'))try{const f=await gh(p);await gh(p,'DELETE',{message:"حذف غلاف",sha:f.sha})}catch{}}
 // يحدد الحواف البيضاء الزائدة وهل الغلاف بيه شريط الجهاز
 function analyze(d,w,h){
  const white=(x,y)=>{const i=(y*w+x)*4;return d[i]>238&&d[i+1]>238&&d[i+2]>238};
@@ -48,6 +68,12 @@ function analyze(d,w,h){
  let wh=0,bl=0,n=0;
  for(let y=t;y<t+(b-t)*.08;y++)for(let x=l;x<r;x+=2){const i=(y*w+x)*4;n++;
   if(white(x,y))wh++;else if(d[i]<60&&d[i+2]>110&&d[i+2]>d[i+1]+30)bl++}
+ // هل الصورة أصلاً داخل علبة زرقاء؟
+ let L=0,R=w,T=0,B=h;while(L<w/3&&col(L))L++;while(R>w*2/3&&col(R-1))R--;
+ while(T<h/3&&row(T,L,R))T++;while(B>h*2/3&&row(B-1,L,R))B--;
+ const blue=x=>[.35,.5,.65,.8].filter(f=>{const i=(Math.round(T+(B-T)*f)*w+Math.round(x))*4;return d[i+2]>130&&d[i+2]>d[i]+70&&d[i+2]>d[i+1]+50}).length>=3;
+ const low=[.3,.45,.6,.75].filter(f=>{const i=(Math.round(B-1-(B-T)*.008)*w+Math.round(L+(R-L)*f))*4;return d[i+2]>130&&d[i+2]>d[i]+70&&d[i+2]>d[i+1]+50}).length>=3;
+ if(low&&blue(R-1-(R-L)*.012))return {x:L,y:T,w:R-L,h:B-T,band:true,cased:true};
  return {x:l,y:t,w:r-l,h:b-t,band:wh/n>.6||bl/n>.6}}
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("الصورة غير مدعومة"));i.src=src});
 async function shrink(file,plat,force){
@@ -55,40 +81,95 @@ async function shrink(file,plat,force){
  const s=document.createElement('canvas'),sx=s.getContext('2d');s.width=i.width;s.height=i.height;
  sx.fillStyle='#fff';sx.fillRect(0,0,s.width,s.height);sx.drawImage(i,0,0);
  const a=analyze(sx.getImageData(0,0,s.width,s.height).data,s.width,s.height),added=force??!a.band;
- const W=Math.min(1000,a.w),H=Math.round(a.h*W/a.w),own=store.get('band_'+plat),bi=added&&own?await loadImg(own):null;
- const B=!added?0:Math.round(bi?bi.height*W/bi.width:W*.14);
- const c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H+B;x.imageSmoothingQuality='high';
- x.drawImage(s,a.x,a.y,a.w,a.h,0,B,W,H);
- if(bi)x.drawImage(bi,0,0,W,B);
- else if(B){x.fillStyle=plat=='PS4'?'#0a4bb5':'#fff';x.fillRect(0,0,W,B);
-  x.fillStyle=plat=='PS4'?'#fff':'#000';x.font=`800 ${Math.round(B*.65)}px sans-serif`;x.textBaseline='middle';x.fillText(plat,W*.05,B*.54)}
+ // غلافك المفرغ: تنركّب الصورة بداخله
+ const tpl=plat=='PS5'&&!a.cased?await loadImg('case-ps5.jpg').catch(()=>null):null;
+ if(tpl){const k=900/tpl.width,c=document.createElement('canvas'),x=c.getContext('2d');c.width=900;c.height=Math.round(tpl.height*k);
+  x.imageSmoothingQuality='high';x.drawImage(tpl,0,0,c.width,c.height);
+  // صورة بيها شريط تغطي الداخل كله، وبدون شريط تنزل جوّه شريط الغلاف
+  let X=2*k,Y=(added?116:24)*k,W=630*k,H=(added?693:785)*k;
+  const diff=(a.w/a.h)/(W/H);
+  if(Math.abs(diff-1)>.08){if(diff>1){const n=H*W/H/(a.w/a.h);Y+=(H-n)/2;H=n}else{const n=H*a.w/a.h;X+=(W-n)/2;W=n}}
+  x.drawImage(s,a.x,a.y,a.w,a.h,X,Y,W,H);
+  return {data:c.toDataURL('image/jpeg',.92).split(',')[1],added}}
+ // مقاسات العلبة نسبةً لعرض الغلاف
+ const total=Math.min(1000,Math.round(a.w*(a.cased?1:1.039)));
+ const W=a.cased?total:Math.round(total/1.039),H=Math.round(a.h*W/a.w),own=store.get('band_'+plat),bi=added&&own&&!a.cased?await loadImg(own):null;
+ const Bh=!added||a.cased?0:Math.round(bi?bi.height*W/bi.width:W*.129);
+ const c=document.createElement('canvas'),x=c.getContext('2d');
+ const le=a.cased?0:Math.round(W*.009),ri=a.cased?0:total-W-le,tp=a.cased?0:Math.round(W*.035);
+ c.width=total;c.height=tp*2+Bh+H;x.imageSmoothingQuality='high';
+ if(!a.cased){x.fillStyle='#0b1024';x.fillRect(0,0,c.width,c.height);
+  const g=x.createLinearGradient(0,0,c.width,0);g.addColorStop(0,'#1a4fb8');g.addColorStop(.04,'#3f86f0');g.addColorStop(.9,'#2266dc');g.addColorStop(1,'#1a4fb8');
+  x.fillStyle=g;x.beginPath();const k=W*.02,cw=c.width,ch=c.height;
+  x.moveTo(k,0);x.arcTo(cw,0,cw,ch,k);x.arcTo(cw,ch,0,ch,k);x.arcTo(0,ch,0,0,k);x.arcTo(0,0,cw,0,k);x.fill()}
+ x.drawImage(s,a.x,a.y,a.w,a.h,le,tp+Bh,W,H);
+ if(bi)x.drawImage(bi,le,tp,W,Bh);
+ else if(Bh){x.fillStyle=plat=='PS4'?'#0a4bb5':'#fff';x.fillRect(le,tp,W,Bh);
+  x.fillStyle=plat=='PS4'?'#fff':'#000';x.font=`800 ${Math.round(Bh*.62)}px sans-serif`;x.textBaseline='middle';x.fillText(plat,le+W*.06,tp+Bh*.54)}
  return {data:c.toDataURL('image/jpeg',.92).split(',')[1],added}}
-function draw(){$('hdd').value=Math.max(0,...games.map(g=>g.hdd||0))+1;$('tb').replaceChildren(...games.map(g=>{const tr=document.createElement('tr');
- const img=new Image();img.src=`https://raw.githubusercontent.com/${repo}/HEAD/${g.cover.replace(/^\//,'')}`;
- const del=document.createElement('button');del.className="btn red";del.textContent="حذف";
- del.onclick=()=>{if(confirm("حذف "+g.title+"؟"))run(async()=>{await change(l=>l.filter(x=>x.id!=g.id));
-  const p=g.cover.replace(/^\//,'');if(p.startsWith('covers/'))try{const f=await gh(p);await gh(p,'DELETE',{message:"حذف غلاف",sha:f.sha})}catch{}})};
- [img,g.title,g.platform,g.hdd?'هارد رقم '+g.hdd:'',star(g),mk('تعديل',()=>editor(g)),del].forEach(x=>{const td=document.createElement('td');td.append(x);tr.append(td)});return tr}))}
-function mk(t,fn){const b=document.createElement('button');b.className="btn";b.textContent=t;b.onclick=fn;return b}
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function mk(t,fn,cls="btn"){const b=el('button',{className:cls,textContent:t});b.onclick=fn;return b}
+const yt=t=>String(t||"").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+// اللعبة موجودة مسبقاً؟
+function dupOf(title,plat,skip){const n=norm(title);return n&&games.find(g=>g.id!=skip&&norm(g.title)==n&&(!plat||g.platform==plat))}
+function stats(){const c=(f)=>games.filter(f).length,size=games.reduce((a,g)=>a+num(g.size),0);
+ const box=(n,l)=>el('div',{className:'stat'},el('b',{textContent:n}),l);
+ $('st').replaceChildren(box(games.length,"كل الألعاب"),box(c(g=>g.platform=="PS5"),"PS5"),box(c(g=>g.platform=="PS4"),"PS4"),
+  box(new Set(games.map(g=>g.hdd).filter(Boolean)).size,"هاردات"),box(c(g=>g.featured),"بالواجهة"),box(size?gb(size):"—","الحجم الكلي"));
+ const hs={};games.forEach(g=>{if(!g.hdd)return;(hs[g.hdd]??={n:0,s:0});hs[g.hdd].n++;hs[g.hdd].s+=num(g.size)});
+ $('hd').replaceChildren(...Object.keys(hs).sort((a,b)=>a-b).map(h=>el('span',{textContent:`هارد ${h}: ${hs[h].n} لعبة${hs[h].s?' · '+gb(hs[h].s):''}`})));
+ const fh=$('fh').value;$('fh').replaceChildren(el('option',{value:"",textContent:"كل الهاردات"}),...Object.keys(hs).sort((a,b)=>a-b).map(h=>el('option',{value:h,textContent:'هارد '+h})));$('fh').value=fh in hs?fh:""}
+function draw(){$('hdd').value=Math.max(0,...games.map(g=>num(g.hdd)))+1;stats();
+ [...picked].forEach(id=>games.some(g=>g.id==id)||picked.delete(id));
+ const q=norm($('fq').value),fp=$('fp').value,fh=$('fh').value;
+ const rows=games.filter(g=>(!q||norm(g.title).includes(q))&&(!fp||g.platform==fp)&&(!fh||String(g.hdd)==fh));
+ $('tb').replaceChildren(...rows.map(g=>{const tr=document.createElement('tr');
+  const img=new Image();img.src=`https://raw.githubusercontent.com/${repo}/HEAD/${String(g.cover).replace(/^\//,'')}`;
+  const ck=el('input',{type:'checkbox',checked:picked.has(g.id)});ck.onchange=()=>{ck.checked?picked.add(g.id):picked.delete(g.id);bulk()};
+  const del=mk("حذف",()=>{if(confirm("حذف "+g.title+"؟"))run(async()=>{await change(l=>l.filter(x=>x.id!=g.id));await delCover(g)})},"btn red");
+  [ck,img,g.title,g.platform,g.hdd?'هارد '+g.hdd:'',num(g.size)?gb(num(g.size)):'',num(g.price)?num(g.price).toLocaleString('en-US'):'',star(g),mk('تعديل',()=>editor(g)),del].forEach(x=>tr.append(el('td',{},x)));return tr}));
+ $('all').checked=rows.length&&rows.every(g=>picked.has(g.id));$('all').onchange=()=>{rows.forEach(g=>$('all').checked?picked.add(g.id):picked.delete(g.id));draw()};bulk()}
+function bulk(){$('bdel').disabled=!picked.size;$('bdel').textContent=picked.size?`حذف المحدد (${picked.size})`:"حذف المحدد"}
+$('fq').oninput=$('fp').onchange=$('fh').onchange=()=>draw();
+$('bdel').onclick=()=>{const l=games.filter(g=>picked.has(g.id));if(!l.length||!confirm(`حذف ${l.length} لعبة؟ ما تكدر ترجعها إلا من نسخة احتياطية`))return;
+ run(async()=>{await change(x=>x.filter(g=>!picked.has(g.id)));picked.clear();
+  for(const [i,g] of l.entries()){msg(`حذف الأغلفة ${i+1} من ${l.length}...`);await delCover(g)}draw()})};
+$('bak').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(games,null,2)],{type:'application/json'})),download:`games-backup-${new Date().toISOString().slice(0,10)}.json`});a.click();URL.revokeObjectURL(a.href)};
+$('res').onclick=()=>$('resf').click();
+$('resf').onchange=async()=>{const f=$('resf').files[0];$('resf').value="";if(!f)return;
+ let data;try{data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(g=>!g.id||!g.title))throw 0}catch{return msg("الملف مو نسخة احتياطية صحيحة")}
+ if(confirm(`استرجاع ${data.length} لعبة بدل الـ${games.length} الحالية؟\nملاحظة: الأغلفة اللي انحذفت من المستودع ما ترجع.`))run(()=>change(()=>data))};
 const upd=(id,data)=>change(l=>l.map(x=>x.id==id?{...x,...data}:x));
 function star(g){return mk(g.featured?'★ بالواجهة':'☆ للواجهة',()=>run(()=>upd(g.id,{featured:!g.featured})))}
-function editor(g){const box=$('ed'),add=(label,node)=>{const d=document.createElement('div');d.className='lbl';d.textContent=label;box.append(d,node);return node},
- inp=(type,value)=>Object.assign(document.createElement('input'),{type,value});
+// يوتيوب: بمفتاح تطلع الخيارات هنا، وبدونه تنفتح صفحة البحث
+async function ytFind(title,input,box){const q=(title.value.trim()||"")+" trailer",key=store.get('ytk');
+ if(!title.value.trim())return msg("اكتب اسم اللعبة أولاً");
+ if(!key)return open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank');
+ try{const r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`);
+  if(!r.ok)throw new Error(r.status==400||r.status==403?"مفتاح يوتيوب غلط أو خلص حده اليومي":"خطأ "+r.status);
+  const j=await r.json();box.replaceChildren(...j.items.map(v=>{const o=el('div',{className:'opt v'},el('img',{src:v.snippet.thumbnails.medium.url}),el('span',{textContent:v.snippet.title.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&')}));
+   o.onclick=()=>{input.value='https://youtu.be/'+v.id.videoId;box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x==o))};return o}))}
+ catch(e){msg("يوتيوب: "+e.message)}}
+function editor(g){const box=$('ed'),add=(label,node)=>{box.append(el('div',{className:'lbl',textContent:label}),node);return node},
+ inp=(type,value)=>el('input',{type,value:value??""});
  box.replaceChildren();box.hidden=false;
- const name=add("اسم اللعبة",inp('text',g.title)),plat=add("الجهاز",document.createElement('select'));
+ const name=add("اسم اللعبة",inp('text',g.title)),plat=add("الجهاز",el('select'));
  plat.append(new Option('PS5'),new Option('PS4'));plat.value=g.platform;
- const hdd=add("رقم الهارد",inp('number',g.hdd||"")),tr=add("رابط يوتيوب",inp('text',g.trailer?'https://youtu.be/'+g.trailer:"")),
-  file=add("صورة جديدة (اتركها فارغة إذا ما تريد تغيرها)",inp('file',""));file.accept='image/*';
- box.append(mk("حفظ",()=>run(async()=>{
-  const title=name.value.trim(),m=tr.value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+ const hdd=add("رقم الهارد",inp('number',g.hdd||"")),size=add("الحجم (GB)",inp('number',g.size||"")),price=add("السعر (اختياري)",inp('number',g.price||"")),
+  note=add("ملاحظة تظهر للزبون (مثل: تحتاج سوفتوير 9.00)",inp('text',g.note)),
+  tr=add("رابط يوتيوب",inp('text',g.trailer?'https://youtu.be/'+g.trailer:"")),picks=el('div',{className:'pick'});
+ tr.dir="ltr";box.append(mk("🔎 يوتيوب",()=>ytFind(name,tr,picks),"btn ghost"),picks);
+ const file=add("صورة جديدة (اتركها فارغة إذا ما تريد تغيرها)",inp('file',""));file.accept='image/*';
+ size.step=price.step="any";
+ box.append(el('p',{style:'margin-top:12px;display:flex;gap:8px'},mk("حفظ",()=>run(async()=>{
+  const title=name.value.trim(),m=yt(tr.value);
   if(!title)throw new Error("الاسم مطلوب");if(tr.value.trim()&&!m)throw new Error("رابط يوتيوب غير صحيح");
-  const data={title,platform:plat.value,hdd:Number(hdd.value)||0,trailer:m?m[1]:""};
+  const d=dupOf(title,plat.value,g.id);if(d&&!confirm(`"${d.title}" موجودة مسبقاً${d.hdd?' بهارد '+d.hdd:''}. تحفظ؟`))throw new Error("انلغى الحفظ");
+  const data={title,platform:plat.value,hdd:num(hdd.value),size:num(size.value),price:num(price.value),note:note.value.trim(),trailer:m?m[1]:""};
   if(file.files[0]){data.cover=`covers/${g.id}-${Date.now().toString(36)}.jpg`;
    await gh(data.cover,'PUT',{message:"تغيير غلاف",content:(await shrink(file.files[0],plat.value)).data})}
   await upd(g.id,data);box.hidden=true;
-  const old=g.cover.replace(/^\//,'');
-  if(data.cover&&old.startsWith('covers/'))try{const f=await gh(old);await gh(old,'DELETE',{message:"حذف غلاف قديم",sha:f.sha})}catch{}
- })),mk("إلغاء",()=>box.hidden=true));
+  if(data.cover)await delCover(g)})),mk("إلغاء",()=>box.hidden=true,"btn ghost")));
  box.scrollIntoView({behavior:'smooth'})}
 async function login(){repo=$('repo').value.trim();tok=$('tok').value.trim()||store.get('tok');if(!repo||!tok)return;
  try{games=(await read()).list;store.set('repo',repo);store.set('tok',tok);$('login').hidden=true;$('app').hidden=$('out').hidden=false;msg("");draw()}
@@ -98,36 +179,65 @@ let queue=[],reading=0;
 function fromName(n){const p=(n.match(/ps\s?([45])/i)||[])[1];
  const title=n.replace(/\.[^.]+$/,'').replace(/_+/g,' ').replace(/[\s.\-\[(]+by\b.*$/i,'').replace(/[\[(]?\bps\s?[45]\b[\])]?/ig,' ').replace(/ps[45](?![a-z0-9])/ig,' ').replace(/_+/g,' ').replace(/\s+/g,' ').replace(/^[\s-]+|[\s-]+$/g,'');
  return {title,platform:p?'PS'+p:""}}
-function el(tag,props){return Object.assign(document.createElement(tag),props)}
 $('band').onchange=()=>{const f=$('band').files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{store.set('band_PS5',r.result);msg(store.get('band_PS5')?"انحفظ الشريط":"الصورة كبيرة، ما انحفظت")};r.readAsDataURL(f)};
+// يضيف صورة (من الجهاز أو من ويكيبيديا) لقائمة الانتظار
+async function enqueue(file,name){
+ const g=fromName(name),first=await shrink(file,g.platform||$('defp').value);
+ const img=el('img',{src:'data:image/jpeg;base64,'+first.data,width:80});
+ const title=el('input',{placeholder:"اسم اللعبة",value:g.title}),plat=el('select'),tr=el('input',{placeholder:"رابط يوتيوب (اختياري)",dir:"ltr"});
+ const size=el('input',{type:'number',step:'any',placeholder:"الحجم GB"}),price=el('input',{type:'number',step:'any',placeholder:"السعر (اختياري)"}),note=el('input',{placeholder:"ملاحظة للزبون (اختياري)"});
+ plat.append(new Option('PS5'),new Option('PS4'));plat.value=g.platform||$('defp').value;
+ const warn=el('div',{className:'msg'}),picks=el('div',{className:'pick'}),box=el('div',{className:'panel'});
+ const chk=el('input',{type:'checkbox',checked:first.added});chk.style.width='auto';
+ const item={data:first.data,title,plat,tr,size,price,note,box};
+ const check=()=>{const d=dupOf(title.value,plat.value);warn.className=d?'msg dup':'msg';warn.textContent=d?`⚠️ موجودة مسبقاً${d.hdd?' بهارد '+d.hdd:''}`:"تأكد من الاسم"};
+ title.oninput=check;check();
+ const redo=async()=>{item.data=(await shrink(file,plat.value,chk.checked)).data;img.src='data:image/jpeg;base64,'+item.data};
+ chk.onchange=redo;plat.onchange=()=>{check();redo()};
+ box.append(el('div',{className:'qrow'},img,el('div',{className:'f'},title,el('div',{className:'grid2'},plat,size,price),note,
+  el('div',{style:'display:flex;gap:8px'},tr,mk("🔎 يوتيوب",()=>ytFind(title,tr,picks),"btn ghost")),picks,warn,
+  el('label',{},chk," أضف شريط الجهاز"),mk("إزالة",()=>{queue=queue.filter(x=>x!==item);box.remove()},"btn red"))));
+ $('queue').append(box);queue.push(item)}
 $('files').onchange=async()=>{const files=[...$('files').files];$('files').value="";reading++;
- for(const file of files){try{
-  const first=await shrink(file,fromName(file.name).platform||$('defp').value),data=first.data,box=el('div',{className:'panel'}),img=el('img',{src:'data:image/jpeg;base64,'+data,width:80});
-  const title=el('input',{placeholder:"اسم اللعبة"}),plat=el('select'),tr=el('input',{placeholder:"رابط يوتيوب (اختياري)",dir:"ltr"});
-  plat.append(el('option',{textContent:'PS5'}),el('option',{textContent:'PS4'}));
-  const note=el('div',{className:'msg',textContent:""}),del=el('button',{className:'btn red',textContent:"إزالة"});
-  const item={data,title,plat,tr,box};del.onclick=()=>{queue=queue.filter(x=>x!==item);box.remove()};
-  box.append(img,title,plat,tr,note,del);$('queue').append(box);queue.push(item);
-  const g=fromName(file.name);title.value=g.title;plat.value=g.platform||$('defp').value;note.textContent="تأكد من الاسم";
-  const chk=el('input',{type:'checkbox',checked:first.added}),lab=el('label',{});chk.style.width='auto';lab.append(chk," أضف شريط الجهاز");note.after(lab);
-  const redo=async()=>{item.data=(await shrink(file,plat.value,chk.checked)).data;img.src='data:image/jpeg;base64,'+item.data};
-  chk.onchange=plat.onchange=redo;
- }catch(e){msg(file.name+": "+e.message)}}
+ for(const file of files){try{await enqueue(file,file.name)}catch(e){msg(file.name+": "+e.message)}}
  reading--};
+// غلاف من ويكيبيديا
+$('wq').onkeydown=e=>{if(e.key=="Enter")$('wb').click()};
+$('wb').onclick=async()=>{const q=$('wq').value.trim();if(!q)return;msg("جارٍ البحث...");
+ try{const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=8&gsrsearch=${encodeURIComponent(q+' video game')}&prop=pageimages&piprop=thumbnail&pithumbsize=1000`);
+  const pages=Object.values((await r.json()).query?.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>p.thumbnail&&!/\.svg/i.test(p.thumbnail.source));
+  if(!pages.length)return msg("ما لكيت غلاف، جرب الاسم بالإنكليزي أو ارفع الصورة بنفسك");msg("اختار الغلاف الصحيح");
+  $('wp').replaceChildren(...pages.map(p=>{const o=el('div',{className:'opt'},el('img',{src:p.thumbnail.source}),el('span',{textContent:p.title}));
+   o.onclick=async()=>{msg("جارٍ التحميل...");try{const b=await (await fetch(p.thumbnail.source)).blob();
+    await enqueue(b,p.title.replace(/\s*\((\d{4} )?video game\)\s*$/i,''));$('wp').replaceChildren();$('wq').value="";msg("انضافت للقائمة، كمّل معلوماتها")}catch{msg("تعذّر تحميل الصورة")}};return o}))}
+ catch{msg("تعذّر الاتصال بويكيبيديا")}};
 $('add').onclick=()=>run(async()=>{
  if(reading)throw new Error("انتظر لحد ما تجهز الصور");
  if(!queue.length)throw new Error("اختار صور أولاً");
  const hdd=Number($('hdd').value);if(!Number.isInteger(hdd)||hdd<1)throw new Error("اكتب رقم الهارد");
- const batch=[...queue],yt=t=>t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+ const batch=[...queue];
  for(const q of batch){if(!q.title.value.trim())throw new Error("أكو لعبة بدون اسم");
   if(q.tr.value.trim()&&!yt(q.tr.value))throw new Error("رابط يوتيوب غير صحيح: "+q.title.value)}
- const added=[];
+ const dups=batch.filter(q=>dupOf(q.title.value,q.plat.value)).map(q=>q.title.value.trim());
+ if(dups.length&&!confirm("هذه موجودة مسبقاً:\n"+dups.join('\n')+"\n\nتضيفها مرة ثانية؟"))throw new Error("انلغت الإضافة");
+ const added=[],now=new Date().toISOString();
  for(const [n,q] of batch.entries()){msg(`رفع ${n+1} من ${batch.length}...`);
   const id=Date.now().toString(36)+n,cover=`covers/${id}.jpg`;
   await gh(cover,'PUT',{message:"إضافة غلاف",content:q.data});
-  const m=yt(q.tr.value);added.push({id,title:q.title.value.trim(),platform:q.plat.value,hdd,cover,trailer:m?m[1]:""})}
+  const m=yt(q.tr.value);added.push({id,title:q.title.value.trim(),platform:q.plat.value,hdd,size:num(q.size.value),price:num(q.price.value),note:q.note.value.trim(),cover,trailer:m?m[1]:"",added:now})}
  await change(l=>[...added,...l]);
  batch.forEach(q=>q.box.remove());queue=queue.filter(x=>!batch.includes(x))});
+// رفع الغلاف المفرغ: يقص الحواف البيضاء حسب الإطار الأزرق ويحفظه بالمستودع
+$('case').onchange=()=>{const f=$('case').files[0];$('case').value="";if(!f)return;run(async()=>{
+ const url=URL.createObjectURL(f),i=await loadImg(url);URL.revokeObjectURL(url);
+ const c=document.createElement('canvas'),x=c.getContext('2d');c.width=i.width;c.height=i.height;x.drawImage(i,0,0);
+ const d=x.getImageData(0,0,c.width,c.height).data;let l=c.width,r=0,t=c.height,b=0;
+ for(let py=0;py<c.height;py++)for(let px=0;px<c.width;px++){const p=(py*c.width+px)*4;
+  if(d[p+3]>200&&d[p+2]>150&&d[p+2]-d[p]>80){l=Math.min(l,px);r=Math.max(r,px);t=Math.min(t,py);b=Math.max(b,py)}}
+ if(r-l<100||b-t<100)throw new Error("هذي مو صورة غلاف أزرق مفرغ");
+ const o=document.createElement('canvas');o.width=649;o.height=831;o.getContext('2d').drawImage(c,l,t,r-l+1,b-t+1,0,0,649,831);
+ let sha;try{sha=(await gh('case-ps5.jpg')).sha}catch{}
+ await gh('case-ps5.jpg','PUT',{message:"رفع الغلاف المفرغ",sha,content:o.toDataURL('image/jpeg',.95).split(',')[1]})})};
 login();
 </script></body></html>
