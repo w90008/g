@@ -76,7 +76,8 @@
     "platform": "PS5",
     "hdd": 9,
     "cover": "covers/myde983g8-myech2ze.jpg",
-    "trailer": ""
+    "trailer": "",
+    "featured": true
   },
   {
     "id": "myde99lj9",
