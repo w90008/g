@@ -59,9 +59,8 @@ header{display:none!important}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}.hero{padding:70px 52px}.hero h2{font-size:64px}}
 </style></head><body><div class="wrap">
 <div class="bar2"><div class="mk" dir="ltr"><span>MK</span><div><b>MOHAMMED KHALED</b><small>GAMING ARCHIVE</small></div></div><a href="https://wa.me/9647714434273" target="_blank">واتساب</a></div>
-<img id="big" alt="صورة الواجهة" hidden style="display:block;width:100%;height:auto;margin-top:18px;border-radius:24px;border:1px solid #ffffff17">
-<script>{const i=document.getElementById('big');i.onload=()=>i.hidden=false;i.src='hero.jpg?t='+Date.now()}</script>
 <div class="hero"><div class="eyebrow">THE NEXT LEVEL OF GAME DISCOVERY</div><h2 dir="ltr">PLAY.<br>DISCOVER.<br>EXPERIENCE.</h2><p>تصفّح مكتبة ألعاب PS5 وPS4، اختار الي يعجبك، وأرسل اختياراتك واتساب.</p><button onclick="$('lib').scrollIntoView({behavior:'smooth'})">استكشف الألعاب ↙</button></div>
+<script>{const i=new Image(),u='hero.jpg?t='+Date.now();i.onload=()=>document.querySelector('.hero').style.backgroundImage=`linear-gradient(0deg,rgba(4,7,13,.88),rgba(4,7,13,.55)),url('${u}')`;i.src=u}</script>
 <div class="lib" id="lib"><small dir="ltr">THE COLLECTION</small><h3>مكتبة الألعاب</h3></div>
 <header style="flex-wrap:wrap"><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div>
 <button class="btn ghost" id="inst" hidden>📲 ثبّت التطبيق</button><div id="show"></div></header>
