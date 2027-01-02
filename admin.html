@@ -14,6 +14,7 @@
 <div><div class="lbl">رقم الهارد لهذه الوجبة</div><input id="hdd" type="number" min="1" value="1"></div></div>
 <div class="lbl">صورة شريط PS5 (اختياري، تنحفظ مرة وحدة)</div><input id="band" type="file" accept="image/*">
 <div class="lbl">الغلاف المفرغ PS5 (ترفعه مرة وحدة)</div><input id="case" type="file" accept="image/*">
+<p><button class="btn" id="applyall">طبّق الغلاف على الصور القديمة</button></p>
 <div class="lbl">صور الأغلفة (تكدر تختار أكثر من وحدة)</div><input id="files" type="file" accept="image/*" multiple>
 <div class="lbl">أو اكتب اسم اللعبة وجيب غلافها من ويكيبيديا</div>
 <div style="display:flex;gap:8px"><input id="wq" placeholder="مثال: Elden Ring" dir="ltr"><button class="btn" id="wb" style="white-space:nowrap">جلب الغلاف</button></div>
@@ -239,5 +240,33 @@ $('case').onchange=()=>{const f=$('case').files[0];$('case').value="";if(!f)retu
  const o=document.createElement('canvas');o.width=649;o.height=831;o.getContext('2d').drawImage(c,l,t,r-l+1,b-t+1,0,0,649,831);
  let sha;try{sha=(await gh('case-ps5.jpg')).sha}catch{}
  await gh('case-ps5.jpg','PUT',{message:"رفع الغلاف المفرغ",sha,content:o.toDataURL('image/jpeg',.95).split(',')[1]})})};
+// يرجع صورة جديدة داخل الغلاف، أو null إذا الصورة أصلاً علبة
+async function recase(blob){
+ const url=URL.createObjectURL(blob),i=await loadImg(url);URL.revokeObjectURL(url);
+ const c=document.createElement('canvas'),x=c.getContext('2d');c.width=i.width;c.height=i.height;x.drawImage(i,0,0);
+ const p=x.getImageData(0,0,1,1).data,drawn=Math.abs(p[0]-11)<14&&Math.abs(p[1]-16)<14&&Math.abs(p[2]-36)<14;
+ if(!drawn){const a=analyze(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);return a.cased?null:(await shrink(blob,'PS5')).data}
+ // علبة مرسومة من النسخة السابقة: نستخرج الصورة من داخلها
+ const W=Math.round(i.width/1.039),le=Math.round(W*.009),tp=Math.round(W*.035);let top=tp;
+ const bh=Math.round(W*.129),b=x.getImageData(le+W*.35,tp+4,W*.6,bh-8).data;
+ let plain=true;for(let k=0;k<b.length;k+=4)if(b[k]<235||b[k+1]<235||b[k+2]<235){plain=false;break}
+ if(plain)top+=bh;
+ const o=document.createElement('canvas');o.width=W;o.height=i.height-tp-top;o.getContext('2d').drawImage(c,le,top,W,o.height,0,0,W,o.height);
+ const art=await new Promise(ok=>o.toBlob(ok,'image/png'));
+ return (await shrink(art,'PS5',plain)).data}
+$('applyall').onclick=()=>{if(!confirm("تطبيق الغلاف على كل صور PS5؟"))return;run(async()=>{
+ try{await gh('case-ps5.jpg')}catch{throw new Error("ارفع الغلاف المفرغ أولاً")}
+ const targets=(await read()).list.filter(g=>g.platform=='PS5'&&g.cover.replace(/^\//,'').startsWith('covers/'));
+ const done={},old=[];let failed=0;
+ for(const [n,g] of targets.entries()){msg(`تطبيق ${n+1} من ${targets.length}...`);
+  try{const path=g.cover.replace(/^\//,''),f=await gh(path);
+   const data=await recase(await (await fetch('data:image/jpeg;base64,'+f.content.replace(/\n/g,''))).blob());
+   if(!data)continue;
+   const cover=`covers/${g.id}-${Date.now().toString(36)}.jpg`;
+   await gh(cover,'PUT',{message:"تطبيق الغلاف",content:data});done[g.id]=cover;old.push({path,sha:f.sha})}
+  catch{failed++}}
+ if(Object.keys(done).length)await change(l=>l.map(g=>done[g.id]?{...g,cover:done[g.id]}:g));
+ for(const o of old)try{await gh(o.path,'DELETE',{message:"حذف غلاف قديم",sha:o.sha})}catch{}
+ if(failed)throw new Error(failed+" صور ما تطبق عليها الغلاف، اضغط الزر مرة ثانية")})};
 login();
 </script></body></html>
