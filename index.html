@@ -11,14 +11,40 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="style.css"><style>/* الصورة نفسها علبة، فلا نضيف إطار فوقها */
+.cover,.front{border:0!important;box-shadow:none!important;background:transparent!important}
+.cover::after,.front::after{display:none!important}
+.cover{aspect-ratio:auto!important}.cover img{height:auto!important}
+.badge:not(.new){display:none}</style><style>
+body{background:#0b0d12}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;padding:12px 0;background:#0b0d12;border-bottom:1px solid #ffffff1a;font-size:14px;white-space:nowrap;overflow-x:auto}
+.top b{font-size:16px;margin-inline-end:6px}.top a{color:#9aa1ad;text-decoration:none;padding:8px 10px;border-radius:10px}
+.top a.on{background:#ffffff1a;color:#fff}.top a.ic{margin-inline-start:auto;background:#ffffff14;color:#fff}
+.brand{display:none}
+.filters{border:1px solid #ffffff1a;border-radius:18px;padding:10px;margin:14px 0;background:#12151c;display:grid;gap:10px}
+.filters input,.filters select{width:100%;margin:0;background:#ffffff0d;border:0;border-radius:12px;color:#fff;padding:13px;font:inherit}
+.filters .row{display:flex;gap:8px;align-items:center;justify-content:space-between}.filters .row select{width:auto;flex:none}
+.filters .tabs,.chips{display:flex;gap:4px;margin:0;padding:4px;background:#ffffff0d;border-radius:12px;overflow-x:auto}
+.filters .tabs{flex:1}.filters .tab{flex:1;text-align:center;white-space:nowrap;border:0;background:none;color:#9aa1ad;border-radius:9px;padding:9px 12px;cursor:pointer}
+.filters .tab.on{background:#ffffff24;color:#fff}.filters .tab small{display:none}
+#count{color:#9aa1ad;font-size:14px}
+.filters .tabs,.chips{flex-wrap:nowrap}.filters .tab{padding:9px 6px}
+#show:empty{display:none}.card .meta{display:flex;gap:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.card{background:none!important;border:0!important;box-shadow:none!important}
+.cover{margin:0!important;border-radius:12px;overflow:hidden;border:3px solid transparent!important}
+.card.sel .cover{border-color:#fff!important}
+.card .body{padding:8px 2px}.card .name{font-size:16px}.card .meta{color:#9aa1ad}
+</style></head><body><div class="wrap">
+<nav class="top"><b>محمد خالد للشروحات</b><a class="on" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">الرئيسية</a><a href="#" onclick="$('grid').scrollIntoView({behavior:'smooth'});return false">الألعاب</a><a class="ic" href="https://wa.me/9647714434273" target="_blank">واتساب</a></nav>
 <header style="flex-wrap:wrap"><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div>
 <button class="btn ghost" id="inst" hidden>📲 ثبّت التطبيق</button><div id="show"></div></header>
-<h1>معرض ألعاب PS4 و PS5</h1>
-<input id="q" placeholder="ابحث عن لعبة...">
-<div class="tabs" id="tabs"></div>
-<div class="tools"><select id="sort"><option value="new">الأحدث</option><option value="az">حسب الاسم</option><option value="hdd">حسب الهارد</option></select>
-<select id="hf"></select><button class="btn ghost" id="allh" hidden></button></div>
+<section class="filters">
+<input id="q" placeholder="🔍 اسم اللعبة">
+<div class="row"><div class="tabs" id="tabs"></div><select id="sort"><option value="new">الأحدث</option><option value="az">حسب الاسم</option><option value="hdd">حسب الهارد</option></select></div>
+<div class="chips" id="chips"></div><select id="hf" hidden></select>
+<div class="row"><span id="count"></span><button class="btn ghost" id="allh" hidden></button></div></section>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>لا توجد ألعاب بعد</div>
 </div>
@@ -52,7 +78,7 @@ function showcase(){$('show').replaceChildren(...games.filter(g=>g.featured).map
  const d=(c,t)=>{const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e};
  const wrap=d('case'),box=d('box3d'),front=d('front'),spine=d('spine',g.platform),img=new Image();img.src=g.cover;img.alt=g.title;
  if(g.platform=="PS5")spine.classList.add('ps5');
- box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(spine,front);wrap.append(box);wrap.onclick=()=>openM(g.id);return wrap}))}
+ box.style.animationDelay=(-i*0.9)+'s';front.append(img);box.append(front);wrap.append(box);wrap.onclick=()=>openM(g.id);return wrap}))}
 function bar(){const n=$('cn').value.trim(),list=games.filter(g=>sel.has(g.id));store.set('cn',n);store.set('sel',[...sel].join(','));
  const size=list.reduce((a,g)=>a+num(g.size),0),price=list.reduce((a,g)=>a+num(g.price),0),cap=num($('cap').value);
  $('sum').hidden=!list.length;
@@ -91,8 +117,10 @@ function render(){
   `<div class="tab ${tab==k?'on':''}" onclick="tab='${k}';render()">${l}<small>${c[k]}</small></div>`).join("");
  const hs=[...new Set(games.map(g=>num(g.hdd)).filter(Boolean))].sort((a,b)=>a-b);if(hf&&!hs.includes(+hf))hf="";
  $('hf').innerHTML='<option value="">كل الهاردات</option>'+hs.map(h=>`<option value="${h}" ${hf==h?'selected':''}>هارد رقم ${h}</option>`).join('');
- $('hf').hidden=!hs.length;
+ $('chips').hidden=!hs.length;
+ $('chips').innerHTML=[['','كل الهاردات'],...hs.map(h=>[String(h),'هارد '+h])].map(([k,t])=>`<div class="tab ${hf==k?'on':''}" onclick="hf='${k}';render()">${t}</div>`).join('');
  const l=list(),all=hf&&l.length&&l.every(g=>sel.has(g.id));
+ $('count').textContent=l.length+' لعبة';
  $('allh').hidden=!hf||!l.length;$('allh').textContent=all?'إلغاء اختيار هارد '+hf:'✓ اختر كل ألعاب هارد '+hf;
  $('empty').hidden=l.length>0;$('empty').textContent=games.length?"لا توجد نتائج":"لا توجد ألعاب بعد";
  $('grid').innerHTML=l.map(g=>`<div class="card${sel.has(g.id)?' sel':''}">
@@ -104,7 +132,7 @@ function render(){
   <button class="btn" style="padding:8px${sel.has(g.id)?';background:#16a34a':''}" onclick="pick('${esc(g.id)}')">${sel.has(g.id)?'✓ تم الاختيار':'اختيار'}</button></div></div>`).join("");bar();
 }
 $('allh').onclick=()=>{const l=list(),all=l.every(g=>sel.has(g.id));l.forEach(g=>all?sel.delete(g.id):sel.add(g.id));render()};
-$('sort').onchange=()=>{sort=$('sort').value;render()};$('hf').onchange=()=>{hf=$('hf').value;render()};
+$('sort').onchange=()=>{sort=$('sort').value;render()};
 let cur=null;
 function openM(id){const g=games.find(x=>x.id==id);if(!g)return;cur=g;
  $('mt').textContent=g.title;
