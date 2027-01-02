@@ -15,6 +15,7 @@
 <div class="lbl">صورة شريط PS5 (اختياري، تنحفظ مرة وحدة)</div><input id="band" type="file" accept="image/*">
 <div class="lbl">الغلاف المفرغ PS5 (ترفعه مرة وحدة)</div><input id="case" type="file" accept="image/*">
 <p><button class="btn" id="applyall">طبّق الغلاف على الصور القديمة</button></p>
+<div class="lbl">صورة الواجهة الكبيرة</div><input id="heroimg" type="file" accept="image/*">
 <div class="lbl">صور الأغلفة (تكدر تختار أكثر من وحدة)</div><input id="files" type="file" accept="image/*" multiple>
 <div class="lbl">أو اكتب اسم اللعبة وجيب غلافها من ويكيبيديا</div>
 <div style="display:flex;gap:8px"><input id="wq" placeholder="مثال: Elden Ring" dir="ltr"><button class="btn" id="wb" style="white-space:nowrap">جلب الغلاف</button></div>
@@ -268,5 +269,11 @@ $('applyall').onclick=()=>{if(!confirm("تطبيق الغلاف على كل صو
  if(Object.keys(done).length)await change(l=>l.map(g=>done[g.id]?{...g,cover:done[g.id]}:g));
  for(const o of old)try{await gh(o.path,'DELETE',{message:"حذف غلاف قديم",sha:o.sha})}catch{}
  if(failed)throw new Error(failed+" صور ما تطبق عليها الغلاف، اضغط الزر مرة ثانية")})};
+$('heroimg').onchange=()=>{const f=$('heroimg').files[0];$('heroimg').value="";if(!f)return;run(async()=>{
+ const url=URL.createObjectURL(f),i=await loadImg(url);URL.revokeObjectURL(url);
+ const c=document.createElement('canvas'),k=Math.min(1,1600/i.width);c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);
+ c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ let sha;try{sha=(await gh('hero.jpg')).sha}catch{}
+ await gh('hero.jpg','PUT',{message:"صورة الواجهة",sha,content:c.toDataURL('image/jpeg',.85).split(',')[1]})})};
 login();
 </script></body></html>
