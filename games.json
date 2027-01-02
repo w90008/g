@@ -110,7 +110,8 @@
     "platform": "PS5",
     "hdd": 9,
     "cover": "covers/myde9dtf12-myechff4.jpg",
-    "trailer": ""
+    "trailer": "",
+    "featured": true
   },
   {
     "id": "myde9fab13",
