@@ -36,8 +36,33 @@ body{background:#0b0d12}
 .cover{margin:0!important;border-radius:12px;overflow:hidden;border:3px solid transparent!important}
 .card.sel .cover{border-color:#fff!important}
 .card .body{padding:8px 2px}.card .name{font-size:16px}.card .meta{color:#9aa1ad}
+</style><style>
+body{background:#080a10!important;color:#f4f7fc;background-image:radial-gradient(ellipse at 80% -10%,rgba(40,91,190,.22),transparent 42%)!important}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #ffffff17}
+.mk{display:flex;align-items:center;gap:10px}.mk span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-weight:900;border:1px solid #609dffa6;background:linear-gradient(145deg,#1e4c91,#101827);box-shadow:0 0 28px #286bd344}
+.mk b{display:block;font-size:13px;letter-spacing:2px}.mk small{font-size:9px;letter-spacing:3px;color:#9ba6b8}
+.bar2 a{background:#f3f6fb;color:#0b1019;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
+.hero{margin:18px 0;padding:34px 22px;border-radius:24px;border:1px solid #ffffff17;background:linear-gradient(0deg,rgba(4,7,13,.88),rgba(4,7,13,.6)),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2000&q=85') center/cover}
+.eyebrow,.lib small{font-size:10px;letter-spacing:3px;color:#9cc5ff;font-weight:800;display:block}.eyebrow{direction:ltr;text-align:right}
+.hero h2{font-size:42px;line-height:1.05;margin:16px 0;text-align:right}.hero p{color:#c0c9d7;font-size:14px;line-height:1.9}
+.hero button{min-height:44px;border:0;border-radius:10px;padding:12px 22px;font:800 14px inherit;color:#06101c;background:linear-gradient(100deg,#4388ff,#5ac9e7);cursor:pointer}
+.lib{text-align:right}.lib h3{font-size:25px;margin:6px 0 0}
+header{display:none!important}
+.filters{background:none!important;border:0!important;padding:0!important}
+.filters input,.filters select,.filters .tabs,.chips{background:#111722!important;border:1px solid #ffffff17!important;border-radius:11px!important}
+.filters .tab.on{background:#1b3152!important;box-shadow:inset 0 0 0 1px #4d8dff88}
+.card .cover{transition:transform .25s}.card:hover .cover{transform:translateY(-6px)}
+.card .name{font-size:13px!important}
+.btn{background:linear-gradient(100deg,#4388ff,#5ac9e7)!important;color:#06101c!important;border-radius:10px!important}
+.btn.ghost{background:#ffffff0c!important;color:#fff!important;border:1px solid #ffffff38!important}
+.foot2{border-top:1px solid #ffffff17;margin-top:30px;padding:22px 0 100px;color:#748197;font-size:11px;text-align:center}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}.hero{padding:70px 52px}.hero h2{font-size:64px}}
 </style></head><body><div class="wrap">
-<nav class="top"><b>محمد خالد للشروحات</b><a class="on" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">الرئيسية</a><a href="#" onclick="$('grid').scrollIntoView({behavior:'smooth'});return false">الألعاب</a><a class="ic" href="https://wa.me/9647714434273" target="_blank">واتساب</a></nav>
+<div class="bar2"><div class="mk" dir="ltr"><span>MK</span><div><b>MOHAMMED KHALED</b><small>GAMING ARCHIVE</small></div></div><a href="https://wa.me/9647714434273" target="_blank">واتساب</a></div>
+<img id="big" alt="صورة الواجهة" hidden style="display:block;width:100%;height:auto;margin-top:18px;border-radius:24px;border:1px solid #ffffff17">
+<script>{const i=document.getElementById('big');i.onload=()=>i.hidden=false;i.src='hero.jpg?t='+Date.now()}</script>
+<div class="hero"><div class="eyebrow">THE NEXT LEVEL OF GAME DISCOVERY</div><h2 dir="ltr">PLAY.<br>DISCOVER.<br>EXPERIENCE.</h2><p>تصفّح مكتبة ألعاب PS5 وPS4، اختار الي يعجبك، وأرسل اختياراتك واتساب.</p><button onclick="$('lib').scrollIntoView({behavior:'smooth'})">استكشف الألعاب ↙</button></div>
+<div class="lib" id="lib"><small dir="ltr">THE COLLECTION</small><h3>مكتبة الألعاب</h3></div>
 <header style="flex-wrap:wrap"><div><div class="brand">محمد خالد للشروحات</div><a href="tel:07714434273" dir="ltr" style="display:block;text-align:right;color:var(--mut);font-weight:700">07714434273</a></div>
 <button class="btn ghost" id="inst" hidden>📲 ثبّت التطبيق</button><div id="show"></div></header>
 <section class="filters">
@@ -57,6 +82,8 @@ body{background:#0b0d12}
 <div class="meter"><i id="mtr"></i></div></div>
 <div style="display:flex;gap:8px"><input id="cn" placeholder="اسمك"><a class="btn" id="wa" target="_blank" style="white-space:nowrap;background:#25d366">واتساب</a></div></div>
 <div class="toast" id="toast"></div>
+<style>#chips,#allh{display:none!important}</style>
+<div class="foot2" dir="ltr">MOHAMMED KHALED GAMING · 07714434273</div>
 <script>
 const WA="9647714434273",CUR="د.ع",NEW_DAYS=7;
 // لعدّاد الزوار: سجّل بـ goatcounter.com واكتب اسم حسابك هنا، مثل "mkgames"
